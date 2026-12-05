@@ -1,32 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://glaciaresrentacar.cl/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/"/>
+  </url>
+  <url>
+    <loc>https://glaciaresrentacar.cl/en/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/"/>
+  </url>
+  <url>
+    <loc>https://glaciaresrentacar.cl/pt/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/"/>
   </url>
   <url>
     <loc>https://glaciaresrentacar.cl/rent-a-car-aeropuerto-punta-arenas</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/rent-a-car-aeropuerto-punta-arenas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/car-rental-punta-arenas-airport"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/aluguel-de-carro-aeroporto-punta-arenas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/rent-a-car-aeropuerto-punta-arenas"/>
   </url>
   <url>
     <loc>https://glaciaresrentacar.cl/car-rental-punta-arenas-airport</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/rent-a-car-aeropuerto-punta-arenas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/car-rental-punta-arenas-airport"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/aluguel-de-carro-aeroporto-punta-arenas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/rent-a-car-aeropuerto-punta-arenas"/>
+  </url>
+  <url>
+    <loc>https://glaciaresrentacar.cl/pt/aluguel-de-carro-aeroporto-punta-arenas</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/rent-a-car-aeropuerto-punta-arenas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/car-rental-punta-arenas-airport"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/aluguel-de-carro-aeroporto-punta-arenas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/rent-a-car-aeropuerto-punta-arenas"/>
   </url>
   <url>
     <loc>https://glaciaresrentacar.cl/arriendo-de-auto-torres-del-paine</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/arriendo-de-auto-torres-del-paine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/torres-del-paine-car-rental"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/aluguel-de-carro-torres-del-paine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/arriendo-de-auto-torres-del-paine"/>
+  </url>
+  <url>
+    <loc>https://glaciaresrentacar.cl/en/torres-del-paine-car-rental</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/arriendo-de-auto-torres-del-paine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/torres-del-paine-car-rental"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/aluguel-de-carro-torres-del-paine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/arriendo-de-auto-torres-del-paine"/>
+  </url>
+  <url>
+    <loc>https://glaciaresrentacar.cl/pt/aluguel-de-carro-torres-del-paine</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/arriendo-de-auto-torres-del-paine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/torres-del-paine-car-rental"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/aluguel-de-carro-torres-del-paine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/arriendo-de-auto-torres-del-paine"/>
   </url>
   <url>
     <loc>https://glaciaresrentacar.cl/condiciones.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/condiciones.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/rental-terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/condicoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/condiciones.html"/>
+  </url>
+  <url>
+    <loc>https://glaciaresrentacar.cl/en/rental-terms</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/condiciones.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/rental-terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/condicoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/condiciones.html"/>
+  </url>
+  <url>
+    <loc>https://glaciaresrentacar.cl/pt/condicoes</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://glaciaresrentacar.cl/condiciones.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://glaciaresrentacar.cl/en/rental-terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://glaciaresrentacar.cl/pt/condicoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://glaciaresrentacar.cl/condiciones.html"/>
   </url>
 </urlset>
