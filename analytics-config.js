@@ -216,3 +216,89 @@ window.gtag_report_conversion = function (url) {
   setTimeout(callback, 2000);
   return false;
 };
+
+/* =====================================================================
+   ORIGEN DEL CONTACTO POR WHATSAPP (2026-12-05)
+   =====================================================================
+   Agrega al final de cada mensaje de WhatsApp que sale del sitio una
+   referencia corta, por ejemplo "Ref: G-4821", para saber de dónde llegó
+   el cliente al leer el chat:
+     G = anuncio de Google Ads (gclid / gbraid / wbraid / gad_source, o utm_source=google + utm_medium=cpc)
+     M = Facebook / Instagram (fbclid o utm_source=facebook|instagram|meta)
+     O = búsqueda normal de Google (sin anuncio)
+     W = otro origen o entrada directa
+   El número de 4 dígitos identifica al visitante (se repite si vuelve a
+   escribir). Se recuerda 30 días en el navegador; una nueva visita desde un
+   anuncio reemplaza el origen anterior. Los anuncios de Meta que abren
+   WhatsApp directo NO pasan por el sitio: esos chats se reconocen por la
+   tarjeta del anuncio que muestra WhatsApp Business arriba del chat.
+   --------------------------------------------------------------------- */
+(function () {
+  var KEY = 'glaciares_origen';
+  var MAX_AGE = 30 * 86400000;
+  function rnd() { return String(1000 + Math.floor(Math.random() * 9000)); }
+  function read() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.c && o.n && Date.now() - (o.ts || 0) < MAX_AGE) return o;
+    } catch (e) {}
+    return null;
+  }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  var cur = read();
+  var memo = null; // respaldo si el navegador no permite guardar
+  try {
+    var p = new URLSearchParams(location.search);
+    var src = (p.get('utm_source') || '').toLowerCase();
+    var med = (p.get('utm_medium') || '').toLowerCase();
+    var code = null;
+    if (p.get('gclid') || p.get('gbraid') || p.get('wbraid') || p.get('gad_source') ||
+        (src === 'google' && /cpc|ppc|paid/.test(med))) code = 'G';
+    else if (p.get('fbclid') || /^(facebook|instagram|meta|fb|ig)$/.test(src)) code = 'M';
+    if (code) {
+      cur = { c: code, n: (cur && cur.n) || rnd(), ts: Date.now() };
+      save(cur);
+    } else if (!cur) {
+      var ref = document.referrer || '';
+      var external = ref && ref.indexOf(location.host) === -1;
+      cur = { c: external && /(^|\.)google\./.test(ref.split('/')[2] || '') ? 'O' : 'W', n: rnd(), ts: Date.now() };
+      save(cur);
+    }
+  } catch (e) {}
+  memo = cur || { c: 'W', n: rnd(), ts: Date.now() };
+
+  function ref() { var o = read() || memo; return 'Ref: ' + o.c + '-' + o.n; }
+  function tagText(text) {
+    text = text || '';
+    if (/Ref: [GMOW]-\d{4}/.test(text)) return text;
+    return (text ? text + '\n\n' : '') + ref();
+  }
+  function isWa(url) { return /(^https?:\/\/)?(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(url || ''); }
+  function tagUrl(url) {
+    try {
+      if (!isWa(url)) return url;
+      var u = new URL(url, location.href);
+      u.searchParams.set('text', tagText(u.searchParams.get('text')));
+      return u.toString();
+    } catch (e) { return url; }
+  }
+  window.GlaciaresOrigen = { ref: ref, tagText: tagText, tagUrl: tagUrl, current: function () { return read() || memo; } };
+
+  // Enlaces <a href="https://wa.me/..."> (también los que se crean después):
+  // se etiquetan justo antes de abrirse.
+  function onClick(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a && isWa(a.getAttribute('href'))) a.setAttribute('href', tagUrl(a.href));
+  }
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
+
+  // WhatsApp abierto con window.open(url).
+  var origOpen = window.open;
+  window.open = function (url) {
+    var args = Array.prototype.slice.call(arguments);
+    if (typeof url === 'string' && isWa(url)) args[0] = tagUrl(url);
+    return origOpen.apply(window, args);
+  };
+})();

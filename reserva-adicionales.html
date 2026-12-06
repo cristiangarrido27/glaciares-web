@@ -1010,7 +1010,11 @@ function fechaCorta(d) { const p = String(d || '').split('-'); return p.length =
    - reserva_confirmada        NUNCA desde el navegador (lo debe enviar el backend al registrar el pago)
    ===================================================================== */
 function quoteForText() { return { vehicleName: vehicle.name, state, catalog: extrasCatalog }; }
-function buildWhatsappMessage(code) { return GQ.whatsappMessage(quoteForText(), lastCalc || calcNow(), code); }
+function buildWhatsappMessage(code) {
+  const msg = GQ.whatsappMessage(quoteForText(), lastCalc || calcNow(), code);
+  // Origen del cliente (Ref: G/M/O/W-####), ver analytics-config.js
+  return window.GlaciaresOrigen ? window.GlaciaresOrigen.tagText(msg) : msg;
+}
 function buildQuoteText(code) { return GQ.quoteText(quoteForText(), lastCalc || calcNow(), code); }
 function waAppUrl(code) { return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildWhatsappMessage(code))}`; }
 function waWebUrl(code) { return `https://web.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(buildWhatsappMessage(code))}`; }
