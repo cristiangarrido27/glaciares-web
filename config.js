@@ -137,12 +137,12 @@ window.GLACIARES_CONFIG = {
     viajeHasta: '',
   },
 
-  /* Descuento por pago total anticipado: 10 % desde el 2026-11-01 (antes 15 %).
+  /* Descuento por pago total anticipado: 5 % desde el 2026-12-08 (antes 10 %; antes 15 %).
      El sitio usa SIEMPRE este porcentaje (no el del servidor de reservas) para no
-     mostrar un descuento distinto al publicado. Cambiar también a 10 % en el panel
+     mostrar un descuento distinto al publicado. Cambiar también a 5 % en el panel
      del servidor de reservas para que el enlace de pago Webpay cobre lo mismo. */
   EARLY_BOOKING: {
-    pct: 10,
+    pct: 5,
     minDaysAhead: 5,              // confirmado 2026-10-03 (el backend debe cambiarse a 5 en el panel)
     minRentalDays: 3,
   },

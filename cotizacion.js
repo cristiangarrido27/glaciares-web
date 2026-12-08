@@ -139,7 +139,7 @@
     // Reglas del sitio (confirmadas por el dueño): siempre se exigen, aunque el
     // backend todavía tenga otra anticipación configurada.
     var ok = daysAhead(pickUpDate, today) >= (e.minDaysAhead || 0) && days >= (e.minRentalDays || 1);
-    // Manda el porcentaje publicado en config.js (10 %). El del servidor solo se
+    // Manda el porcentaje publicado en config.js (5 %). El del servidor solo se
     // usa si config.js no define uno.
     var pct = !ok ? 0 : (typeof e.pct === 'number' ? e.pct : (typeof backendPct === 'number' ? backendPct : 0));
     return { eligible: pct > 0, pct: pct, savings: pct > 0 ? Math.round(base * pct / 100) : 0 };
