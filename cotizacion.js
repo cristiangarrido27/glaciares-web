@@ -19,7 +19,55 @@
   var cfg = window.GLACIARES_CONFIG || {};
   var MS_DAY = 86400000;
 
-  function money(n) { return '$' + Math.round(n || 0).toLocaleString('es-CL'); }
+  /* Idioma (2026-12-10): lo define <html lang> de cada página (/en/ y /pt/).
+     Sin documento (función del servidor que envía el correo) es siempre 'es',
+     así que los textos en español quedan exactamente iguales. */
+  var LANG = (function () {
+    try {
+      var l = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang || '').toLowerCase();
+      return l.indexOf('en') === 0 ? 'en' : (l.indexOf('pt') === 0 ? 'pt' : 'es');
+    } catch (e) { return 'es'; }
+  })();
+  function tr(es, en, pt) { return LANG === 'en' ? en : (LANG === 'pt' ? pt : es); }
+  /* "1 día" / "3 días" en cada idioma */
+  function nDays(n) { return n + ' ' + (n === 1 ? tr('día', 'day', 'dia') : tr('días', 'days', 'dias')); }
+
+  function money(n) {
+    var v = Math.round(n || 0);
+    if (LANG === 'en') return 'CLP ' + v.toLocaleString('en-US');
+    if (LANG === 'pt') return 'CLP ' + v.toLocaleString('pt-BR');
+    return '$' + v.toLocaleString('es-CL');
+  }
+
+  /* Textos de los adicionales en inglés y portugués. Se reconocen por su nombre
+     en español (igual que en /reserva/adicionales), así sirven tanto para el
+     catálogo del servidor como para el de respaldo de config.js. Los precios no
+     van en estos textos: la página los muestra aparte con el monto vigente. */
+  var EXTRA_TEXTS = [
+    { key: 'silla', en: { name: 'Child seat', description: 'For children from 2 to 18 kg. Subject to availability.', conditions: 'The seat is delivered and collected together with the vehicle. Subject to actual availability when we confirm your booking.' },
+                    pt: { name: 'Cadeirinha infantil', description: 'Para crianças de 2 a 18 kg. Sujeita a disponibilidade.', conditions: 'A cadeirinha é entregue e retirada junto com o veículo. Sujeita à disponibilidade real no momento da confirmação.' } },
+    { key: 'cristales', en: { name: 'Glass protection', description: 'Covers total loss, chips or cracks of the windshield, rear window and mirrors.', conditions: 'Purchased at the start of the rental. Not eligible for the early booking discount.' },
+                        pt: { name: 'Proteção de vidros', description: 'Cobre perda total, trincas ou lascas do para-brisa, vidro traseiro e espelhos.', conditions: 'Contratada no início do aluguel. Não tem desconto por reserva antecipada.' } },
+    { key: 'neum', en: { name: 'Tire protection', description: 'Covers total loss or blowouts of the tires.', conditions: 'Does not cover punctures, front suspension or shock absorbers. Purchased at the start of the rental. Not eligible for the early booking discount.' },
+                   pt: { name: 'Proteção de pneus', description: 'Cobre perda total ou estouro dos pneus.', conditions: 'Não cobre furos, suspensão dianteira nem amortecedores. Contratada no início do aluguel. Não tem desconto por reserva antecipada.' } },
+    { key: 'conductor adicional', en: { name: 'Additional driver', description: 'Allows a second person to drive the vehicle during the rental.', conditions: '' },
+                                  pt: { name: 'Motorista adicional', description: 'Autoriza uma segunda pessoa a dirigir o veículo durante o aluguel.', conditions: '' } },
+    { key: 'fuera de horario', en: { name: 'After-hours pick-up or drop-off', description: 'Pick-up or return of the vehicle outside our regular opening hours.', conditions: '' },
+                               pt: { name: 'Retirada ou devolução fora do horário', description: 'Retirada ou devolução do veículo fora do horário normal de atendimento.', conditions: '' } },
+    { key: 'argentina', en: { name: 'Argentina travel permit', description: 'One-time fee per booking, with prior authorization and advance notice.', conditions: '' },
+                        pt: { name: 'Permissão para viagem à Argentina', description: 'Valor único por reserva, mediante autorização prévia e com antecedência.', conditions: '' } },
+  ];
+  /* { name, description, conditions } del adicional en el idioma de la página. */
+  function extraText(def) {
+    def = def || {};
+    var base = { name: def.name || '', description: def.description || '', conditions: def.conditions || '' };
+    if (LANG === 'es') return base;
+    var n = String(def.name || '').toLowerCase();
+    var hit = EXTRA_TEXTS.filter(function (x) { return n.indexOf(x.key) !== -1 || (x.key === 'argentina' && def.isArgentinaPermit); })[0];
+    if (!hit) return base;
+    var t = hit[LANG];
+    return { name: t.name, description: t.description, conditions: def.conditions ? (t.conditions || '') : '' };
+  }
 
   /* Fecha local (America/Punta_Arenas en el navegador del cliente). Antes se
      usaba toISOString(), que entrega la fecha UTC: después de las 21:00 en
@@ -63,9 +111,9 @@
     var d = normPlace(dropOffPlace) === 'punta_arenas_airport';
     var leg = cfg.AIRPORT_FEE_LEG || 20000;
     var rt = cfg.AIRPORT_FEE_ROUNDTRIP || 30000;
-    if (p && d) return { type: 'airport_roundtrip', amount: rt, label: 'Servicio en aeropuerto (retiro y devolución)' };
-    if (p) return { type: 'airport_pickup_only', amount: leg, label: 'Servicio en aeropuerto (retiro)' };
-    if (d) return { type: 'airport_dropoff_only', amount: leg, label: 'Servicio en aeropuerto (devolución)' };
+    if (p && d) return { type: 'airport_roundtrip', amount: rt, label: tr('Servicio en aeropuerto (retiro y devolución)', 'Airport service (pick-up and drop-off)', 'Serviço no aeroporto (retirada e devolução)') };
+    if (p) return { type: 'airport_pickup_only', amount: leg, label: tr('Servicio en aeropuerto (retiro)', 'Airport service (pick-up)', 'Serviço no aeroporto (retirada)') };
+    if (d) return { type: 'airport_dropoff_only', amount: leg, label: tr('Servicio en aeropuerto (devolución)', 'Airport service (drop-off)', 'Serviço no aeroporto (devolução)') };
     return { type: 'no_airport_service', amount: 0, label: null };
   }
 
@@ -79,7 +127,7 @@
     if (def.cap) perUnit = Math.min(perUnit, def.cap);
     var net = perUnit * qty;
     var vat = def.vatIncluded === false ? Math.round(net * vatRate) : 0;
-    return { id: def.id, name: def.name, qty: qty, net: net, vat: vat, cost: net + vat, perDay: type === 'day' };
+    return { id: def.id, name: extraText(def).name, nameEs: def.name, qty: qty, net: net, vat: vat, cost: net + vat, perDay: type === 'day' };
   }
 
   /* ---------------- Temporadas ---------------- */
@@ -87,9 +135,19 @@
   function isHighSeason(iso) {
     return highRanges().some(function (r) { return iso >= r.desde && iso <= r.hasta; });
   }
+  var MONTHS = {
+    en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    pt: ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],
+  };
+  function dayMonth(iso) {
+    var p = String(iso).split('-').map(Number);
+    return LANG === 'en' ? MONTHS.en[p[1] - 1] + ' ' + p[2] : p[2] + ' de ' + MONTHS.pt[p[1] - 1];
+  }
   function seasonText() {
     var r = highRanges().filter(function (x) { return x.hasta >= localISO(); })[0] || highRanges()[0];
-    return r ? (r.texto || (r.desde + ' al ' + r.hasta)) : '';
+    if (!r) return '';
+    if (LANG !== 'es') return dayMonth(r.desde) + tr('', ' to ', ' a ') + dayMonth(r.hasta);
+    return r.texto || (r.desde + ' al ' + r.hasta);
   }
   function dayRate(v, iso) {
     return isHighSeason(iso) && v.priceHigh ? v.priceHigh : v.price;
@@ -106,8 +164,8 @@
       if (rate < minRate) minRate = rate;
     }
     var segs = [];
-    if (lowDays) segs.push({ season: 'baja', label: 'Temporada baja', days: lowDays, rate: v.price, amount: lowDays * v.price });
-    if (highDays) segs.push({ season: 'alta', label: 'Temporada alta', days: highDays, rate: v.priceHigh, amount: highDays * v.priceHigh });
+    if (lowDays) segs.push({ season: 'baja', label: tr('Temporada baja', 'Low season', 'Baixa temporada'), days: lowDays, rate: v.price, amount: lowDays * v.price });
+    if (highDays) segs.push({ season: 'alta', label: tr('Temporada alta', 'High season', 'Alta temporada'), days: highDays, rate: v.priceHigh, amount: highDays * v.priceHigh });
     if (segs.length > 1 && isHighSeason(pickUpDate)) segs.reverse(); // en el orden del viaje
     return { base: base, lowDays: lowDays, highDays: highDays, segments: segs,
       minRate: minRate === Infinity ? v.price : minRate,
@@ -116,7 +174,12 @@
 
   /* Promoción por días (6×5). Antes 4×3; la clave PROMO_4X3 quedó desactivada. */
   function promoCfg() { return cfg.PROMO_DIAS || cfg.PROMO_4X3 || {}; }
-  function promoName() { return promoCfg().nombre || 'Promo 6×5'; }
+  function promoName() {
+    var n = promoCfg().nombre || 'Promo 6×5';
+    if (LANG === 'en') return n.replace(/^Promo(ci[oó]n)?\s*/i, '') + ' offer';
+    if (LANG === 'pt') return n.replace(/^Promo(ci[oó]n)?\s*/i, 'Promoção ');
+    return n;
+  }
   function promoDaysInfo(days, pricePerDay, pickUpDate, today) {
     var p = promoCfg();
     var out = { eligible: false, savings: 0, freeDays: 0, reason: '' };
@@ -179,7 +242,7 @@
     // El descuento por pago anticipado exige pagar el 100 % por adelantado, así que
     // se ofrece como alternativa solo si ahorra MÁS que la 6×5. Nunca se suman.
     var applied = null;
-    if (p4.eligible) applied = { kind: 'promoDias', savings: p4.savings, label: promoName() + ' (' + p4.freeDays + ' día' + (p4.freeDays > 1 ? 's' : '') + ' sin costo)' };
+    if (p4.eligible) applied = { kind: 'promoDias', savings: p4.savings, label: promoName() + ' (' + (LANG === 'es' ? p4.freeDays + ' día' + (p4.freeDays > 1 ? 's' : '') + ' sin costo' : nDays(p4.freeDays) + tr('', ' free', ' grátis')) + ')' };
     var total = normal - (applied ? applied.savings : 0);
     var prepay = null;
     if (early.eligible && early.savings > (applied ? applied.savings : 0)) {
@@ -253,25 +316,25 @@
      Se usan en el navegador y también en la función del servidor que envía el
      correo, para que el cliente vea exactamente los mismos datos en todas partes. */
   var PLACE_LABELS = {
-    agency_punta_arenas: 'Agencia en Punta Arenas (ciudad)',
-    punta_arenas_airport: 'Aeropuerto Presidente Carlos Ibáñez del Campo',
-    hotel_punta_arenas: 'Hotel o alojamiento en Punta Arenas (sujeto a confirmación)',
-    custom_location: 'Otro lugar (sujeto a evaluación)',
+    agency_punta_arenas: tr('Agencia en Punta Arenas (ciudad)', 'Our office in Punta Arenas (city)', 'Escritório em Punta Arenas (cidade)'),
+    punta_arenas_airport: tr('Aeropuerto Presidente Carlos Ibáñez del Campo', 'Presidente Carlos Ibáñez del Campo Airport', 'Aeroporto Presidente Carlos Ibáñez del Campo'),
+    hotel_punta_arenas: tr('Hotel o alojamiento en Punta Arenas (sujeto a confirmación)', 'Hotel or accommodation in Punta Arenas (subject to confirmation)', 'Hotel ou hospedagem em Punta Arenas (sujeito a confirmação)'),
+    custom_location: tr('Otro lugar (sujeto a evaluación)', 'Other place (subject to approval)', 'Outro local (sujeito a avaliação)'),
   };
   var PLACE_SHORT = {
-    agency_punta_arenas: 'Agencia (Punta Arenas)',
-    punta_arenas_airport: 'Aeropuerto de Punta Arenas',
-    hotel_punta_arenas: 'Hotel en Punta Arenas',
-    custom_location: 'Otro lugar',
+    agency_punta_arenas: tr('Agencia (Punta Arenas)', 'Office (Punta Arenas)', 'Escritório (Punta Arenas)'),
+    punta_arenas_airport: tr('Aeropuerto de Punta Arenas', 'Punta Arenas Airport', 'Aeroporto de Punta Arenas'),
+    hotel_punta_arenas: tr('Hotel en Punta Arenas', 'Hotel in Punta Arenas', 'Hotel em Punta Arenas'),
+    custom_location: tr('Otro lugar', 'Other place', 'Outro local'),
   };
   function placeLabel(id, other, short) {
     var n = normPlace(id);
-    if (n === 'custom_location') return other ? String(other) : (short ? 'Otro lugar' : 'Otro lugar (sin especificar)');
+    if (n === 'custom_location') return other ? String(other) : (short ? tr('Otro lugar', 'Other place', 'Outro local') : tr('Otro lugar (sin especificar)', 'Other place (not specified)', 'Outro local (não informado)'));
     return (short ? PLACE_SHORT[n] : PLACE_LABELS[n]) || String(id || '');
   }
   function destinationLabel(st) {
     if (!st || !st.destination) return '';
-    if (st.destination === 'otro') return st.destinationOther || 'Otro destino';
+    if (st.destination === 'otro') return st.destinationOther || tr('Otro destino', 'Other destination', 'Outro destino');
     var found = (cfg.DESTINATIONS || []).find(function (x) { return x.id === st.destination; });
     return found ? found.label : st.destination;
   }
@@ -279,7 +342,7 @@
   function fechaHora(dateStr, timeStr) {
     var p = String(dateStr || '').split('-');
     var f = p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(dateStr || '');
-    return f + (timeStr ? ' a las ' + timeStr : '');
+    return f + (timeStr ? tr(' a las ', ' at ', ' às ') + timeStr : '');
   }
   function isArgentinaLine(line, catalog) {
     var def = (catalog || cfg.EXTRAS_FALLBACK || []).find(function (c) { return c.id === line.id; });
@@ -303,39 +366,41 @@
      q = { vehicleName, state, catalog? } · c = compute(...) · code = código */
   function whatsappMessage(q, c, code) {
     var st = q.state || {};
-    var lines = ['Hola, quiero confirmar disponibilidad:'];
-    if (code) lines.push('Cotización: ' + code);
-    lines.push('Vehículo: ' + q.vehicleName);
-    lines.push('Retiro: ' + fechaHora(st.pickUpDate, st.pickUpTime));
-    lines.push('Devolución: ' + fechaHora(st.dropOffDate, st.dropOffTime));
+    var lines = [tr('Hola, quiero confirmar disponibilidad:', "Hi, I'd like to confirm availability:", 'Olá, quero confirmar a disponibilidade:')];
+    if (code) lines.push(tr('Cotización: ', 'Quote: ', 'Orçamento: ') + code);
+    lines.push(tr('Vehículo: ', 'Car: ', 'Veículo: ') + q.vehicleName);
+    lines.push(tr('Retiro: ', 'Pick-up: ', 'Retirada: ') + fechaHora(st.pickUpDate, st.pickUpTime));
+    lines.push(tr('Devolución: ', 'Drop-off: ', 'Devolução: ') + fechaHora(st.dropOffDate, st.dropOffTime));
     if (placesWorthMentioning(st)) {
-      lines.push('Lugar de retiro: ' + placeLabel(st.pickUpPlace, '', true));
-      lines.push('Lugar de devolución: ' + placeLabel(st.dropOffPlace, st.dropOffOther, true));
+      lines.push(tr('Lugar de retiro: ', 'Pick-up place: ', 'Local de retirada: ') + placeLabel(st.pickUpPlace, '', true));
+      lines.push(tr('Lugar de devolución: ', 'Drop-off place: ', 'Local de devolução: ') + placeLabel(st.dropOffPlace, st.dropOffOther, true));
     }
-    if (st.argentina === 'si') lines.push('Viaje a Argentina: sí');
+    if (st.argentina === 'si') lines.push(tr('Viaje a Argentina: sí', 'Trip to Argentina: yes', 'Viagem à Argentina: sim'));
     var ex = extrasNames(c, q.catalog);
-    if (ex.length) lines.push('Adicionales: ' + ex.join(', '));
-    lines.push('Tarifa: ' + rateText(c));
-    lines.push('Total estimado: ' + money(c.total));
-    lines.push('¿Está disponible?');
+    if (ex.length) lines.push(tr('Adicionales: ', 'Extras: ', 'Adicionais: ') + ex.join(', '));
+    lines.push(tr('Tarifa: ', 'Rate: ', 'Tarifa: ') + rateText(c));
+    lines.push(tr('Total estimado: ', 'Estimated total: ', 'Total estimado: ') + money(c.total));
+    lines.push(tr('¿Está disponible?', 'Is it available?', 'Está disponível?'));
     return lines.join('\n');
   }
 
-  var PENDING_NOTICE = 'Esta cotización está pendiente de confirmación. El vehículo queda reservado solamente después de que Glaciares Rent a Car confirme la disponibilidad y se pague el abono o el total correspondiente.';
+  var PENDING_NOTICE = tr('Esta cotización está pendiente de confirmación. El vehículo queda reservado solamente después de que Glaciares Rent a Car confirme la disponibilidad y se pague el abono o el total correspondiente.',
+    'This quote is pending confirmation. The vehicle is only reserved after Glaciares Rent a Car confirms availability and the deposit or the full amount has been paid.',
+    'Este orçamento está pendente de confirmação. O veículo só fica reservado depois que a Glaciares Rent a Car confirmar a disponibilidade e o sinal ou o valor total for pago.');
 
   /* Detalle completo como filas [etiqueta, valor] (correo y "Copiar cotización"). */
   function detailRows(q, c, code) {
     var st = q.state || {};
     var rows = [];
-    if (code) rows.push(['Código de cotización', code]);
-    rows.push(['Vehículo', q.vehicleName]);
-    rows.push(['Retiro', fechaHora(st.pickUpDate, st.pickUpTime) + ' · ' + placeLabel(st.pickUpPlace)]);
-    rows.push(['Devolución', fechaHora(st.dropOffDate, st.dropOffTime) + ' · ' + placeLabel(st.dropOffPlace, st.dropOffOther)]);
-    rows.push(['Duración', c.days + ' día' + (c.days > 1 ? 's' : '')]);
-    if (st.passengers) rows.push(['Pasajeros', String(st.passengers)]);
+    if (code) rows.push([tr('Código de cotización', 'Quote code', 'Código do orçamento'), code]);
+    rows.push([tr('Vehículo', 'Car', 'Veículo'), q.vehicleName]);
+    rows.push([tr('Retiro', 'Pick-up', 'Retirada'), fechaHora(st.pickUpDate, st.pickUpTime) + ' · ' + placeLabel(st.pickUpPlace)]);
+    rows.push([tr('Devolución', 'Drop-off', 'Devolução'), fechaHora(st.dropOffDate, st.dropOffTime) + ' · ' + placeLabel(st.dropOffPlace, st.dropOffOther)]);
+    rows.push([tr('Duración', 'Duration', 'Duração'), LANG === 'es' ? c.days + ' día' + (c.days > 1 ? 's' : '') : nDays(c.days)]);
+    if (st.passengers) rows.push([tr('Pasajeros', 'Passengers', 'Passageiros'), String(st.passengers)]);
     var dest = destinationLabel(st);
-    if (dest) rows.push(['Destino', dest]);
-    if (st.argentina === 'si') rows.push(['Viaje a Argentina', 'Sí']);
+    if (dest) rows.push([tr('Destino', 'Destination', 'Destino'), dest]);
+    if (st.argentina === 'si') rows.push([tr('Viaje a Argentina', 'Trip to Argentina', 'Viagem à Argentina'), tr('Sí', 'Yes', 'Sim')]);
     return rows;
   }
   /* Desglose de precio como filas [concepto, monto, nota?]. */
@@ -344,14 +409,22 @@
     if (c.applied) rows.push([c.applied.label, '−' + money(c.applied.savings)]);
     if (c.airport.amount > 0) rows.push([c.airport.label, money(c.airport.amount)]);
     c.extras.forEach(function (e) {
-      rows.push([e.name + (e.qty > 1 ? ' ×' + e.qty : '') + (e.perDay ? ' (' + c.days + ' día' + (c.days > 1 ? 's' : '') + ')' : ''),
-        money(e.cost), e.vat > 0 ? 'Neto ' + money(e.net) + ' + IVA ' + money(e.vat) : '']);
+      rows.push([e.name + (e.qty > 1 ? ' ×' + e.qty : '') + (e.perDay ? ' (' + (LANG === 'es' ? c.days + ' día' + (c.days > 1 ? 's' : '') : nDays(c.days)) + ')' : ''),
+        money(e.cost), e.vat > 0 ? tr('Neto ', 'Net ', 'Líquido ') + money(e.net) + tr(' + IVA ', ' + VAT ', ' + IVA ') + money(e.vat) : '']);
     });
     return rows;
   }
   /* Filas del arriendo: una por temporada usada, indicando la temporada alta. */
   function rentalRows(c) {
     var segs = (c.season && c.season.segments) || [];
+    if (LANG !== 'es') {
+      if (!segs.length) return [[tr('', 'Rental: ', 'Aluguel: ') + nDays(c.days) + ' × ' + money(c.pricePerDay), money(c.base)]];
+      return segs.map(function (sg) {
+        var lbl = tr('', 'Rental, ', 'Aluguel, ') + sg.label.toLowerCase() + ': ' + nDays(sg.days) + ' × ' + money(sg.rate);
+        var note = sg.season === 'alta' && seasonText() ? tr('', 'High season: ', 'Alta temporada: ') + seasonText() : '';
+        return [lbl, money(sg.amount), note];
+      });
+    }
     if (!segs.length) return [['Arriendo: ' + c.days + ' día' + (c.days > 1 ? 's' : '') + ' × ' + money(c.pricePerDay), money(c.base)]];
     return segs.map(function (sg) {
       var lbl = 'Arriendo ' + sg.label.toLowerCase() + ': ' + sg.days + ' día' + (sg.days > 1 ? 's' : '') + ' × ' + money(sg.rate);
@@ -362,32 +435,35 @@
   /* Texto corto de la tarifa: "$57.000/día (temporada alta)" o mixto. */
   function rateText(c) {
     var segs = (c.season && c.season.segments) || [];
-    if (segs.length === 1) return money(segs[0].rate) + '/día' + (segs[0].season === 'alta' ? ' (temporada alta)' : '');
-    if (segs.length > 1) return segs.map(function (sg) { return sg.days + ' día' + (sg.days > 1 ? 's' : '') + ' × ' + money(sg.rate) + (sg.season === 'alta' ? ' (alta)' : ' (baja)'); }).join(' + ');
-    return money(c.pricePerDay) + '/día';
+    var perDay = tr('/día', '/day', '/dia');
+    if (segs.length === 1) return money(segs[0].rate) + perDay + (segs[0].season === 'alta' ? tr(' (temporada alta)', ' (high season)', ' (alta temporada)') : '');
+    if (segs.length > 1) return segs.map(function (sg) { return (LANG === 'es' ? sg.days + ' día' + (sg.days > 1 ? 's' : '') : nDays(sg.days)) + ' × ' + money(sg.rate) + (sg.season === 'alta' ? tr(' (alta)', ' (high)', ' (alta)') : tr(' (baja)', ' (low)', ' (baixa)')); }).join(' + ');
+    return money(c.pricePerDay) + perDay;
   }
   function promoText(c) {
-    return c.applied ? c.applied.label + ': −' + money(c.applied.savings) : 'Ninguna';
+    return c.applied ? c.applied.label + ': −' + money(c.applied.savings) : tr('Ninguna', 'None', 'Nenhuma');
   }
   function guaranteeText(c) {
-    return money(c.guarantee) + ' con tarjeta de crédito' + (c.argentinaGuarantee ? ' (viaje a Argentina)' : '') +
-      '. No es un pago del arriendo, no se cobra al reservar y se libera al recibir el vehículo conforme.';
+    return money(c.guarantee) + tr(' con tarjeta de crédito', ' on a credit card', ' no cartão de crédito') + (c.argentinaGuarantee ? tr(' (viaje a Argentina)', ' (trip to Argentina)', ' (viagem à Argentina)') : '') +
+      tr('. No es un pago del arriendo, no se cobra al reservar y se libera al recibir el vehículo conforme.',
+         '. It is not a rental payment, it is not charged when you book and it is released once the vehicle is returned and checked.',
+         '. Não é um pagamento do aluguel, não é cobrada ao reservar e é liberada quando o veículo é devolvido e vistoriado.');
   }
 
   /* Texto plano completo (botón "Copiar cotización" y versión de texto del correo). */
   function quoteText(q, c, code) {
-    var out = ['Cotización Glaciares Rent a Car', ''];
+    var out = [tr('Cotización Glaciares Rent a Car', 'Glaciares Rent a Car quote', 'Orçamento Glaciares Rent a Car'), ''];
     detailRows(q, c, code).forEach(function (r) { out.push(r[0] + ': ' + r[1]); });
     var ex = extrasNames(c, q.catalog);
-    out.push('Servicios adicionales: ' + (ex.length ? ex.join(', ') : 'ninguno'));
+    out.push(tr('Servicios adicionales: ', 'Extras: ', 'Serviços adicionais: ') + (ex.length ? ex.join(', ') : tr('ninguno', 'none', 'nenhum')));
     out.push('');
     priceRows(c).forEach(function (r) { out.push(r[0] + ': ' + r[1] + (r[2] ? ' (' + r[2] + ')' : '')); });
-    out.push('Promoción aplicada: ' + promoText(c));
-    out.push('TOTAL ESTIMADO (IVA incluido): ' + money(c.total));
-    out.push('Abono necesario para reservar: ' + money(c.deposit));
-    out.push('Saldo pendiente (al retirar): ' + money(c.balance));
-    if (c.prepay) out.push('Alternativa pagando el 100 % por adelantado (−' + c.prepay.pct + '% en el arriendo): ' + money(c.prepay.total));
-    out.push('Garantía (informativa, aparte del precio): ' + guaranteeText(c));
+    out.push(tr('Promoción aplicada: ', 'Offer applied: ', 'Promoção aplicada: ') + promoText(c));
+    out.push(tr('TOTAL ESTIMADO (IVA incluido): ', 'ESTIMATED TOTAL (VAT included): ', 'TOTAL ESTIMADO (IVA incluído): ') + money(c.total));
+    out.push(tr('Abono necesario para reservar: ', 'Deposit required to book: ', 'Sinal necessário para reservar: ') + money(c.deposit));
+    out.push(tr('Saldo pendiente (al retirar): ', 'Balance due (at pick-up): ', 'Saldo pendente (na retirada): ') + money(c.balance));
+    if (c.prepay) out.push(tr('Alternativa pagando el 100 % por adelantado (−', 'Alternative paying 100% in advance (−', 'Alternativa pagando 100% antecipado (−') + c.prepay.pct + tr('% en el arriendo): ', '% on the rental): ', '% no aluguel): ') + money(c.prepay.total));
+    out.push(tr('Garantía (informativa, aparte del precio): ', 'Security deposit (for information, not part of the price): ', 'Caução (informativa, à parte do preço): ') + guaranteeText(c));
     out.push('');
     out.push(PENDING_NOTICE);
     return out.join('\n');
@@ -413,14 +489,14 @@
     var host = document.createElement('div');
     host.className = 'gq-resume';
     host.setAttribute('role', 'region');
-    host.setAttribute('aria-label', 'Cotización guardada');
+    host.setAttribute('aria-label', tr('Cotización guardada', 'Saved quote', 'Orçamento salvo'));
     host.innerHTML =
-      '<div class="gq-resume-in"><div><strong>Tienes una cotización guardada</strong>' +
-      (code ? '<span>Código: <b>' + escapeHtml(code) + '</b></span>' : '') +
+      '<div class="gq-resume-in"><div><strong>' + tr('Tienes una cotización guardada', 'You have a saved quote', 'Você tem um orçamento salvo') + '</strong>' +
+      (code ? '<span>' + tr('Código: ', 'Code: ', 'Código: ') + '<b>' + escapeHtml(code) + '</b></span>' : '') +
       '<span>' + escapeHtml(line) + '</span>' +
-      '<span class="gq-resume-st">Estado: Pendiente de envío o confirmación</span></div>' +
-      '<div class="gq-resume-actions"><a class="gq-resume-go" href="' + escapeHtml(d.resumeUrl) + '">Retomar cotización</a>' +
-      '<button type="button" class="gq-resume-x" aria-label="Descartar cotización guardada">✕</button></div></div>';
+      '<span class="gq-resume-st">' + tr('Estado: Pendiente de envío o confirmación', 'Status: not sent or not confirmed yet', 'Situação: pendente de envio ou confirmação') + '</span></div>' +
+      '<div class="gq-resume-actions"><a class="gq-resume-go" href="' + escapeHtml(d.resumeUrl) + '">' + tr('Retomar cotización', 'Resume quote', 'Retomar orçamento') + '</a>' +
+      '<button type="button" class="gq-resume-x" aria-label="' + tr('Descartar cotización guardada', 'Discard saved quote', 'Descartar orçamento salvo') + '">✕</button></div></div>';
     var css = document.createElement('style');
     css.textContent = '.gq-resume{position:relative;z-index:40;background:#eff9ff;border-bottom:1px solid #bfe9f7;margin-top:' + (opts.offsetTop || 68) + 'px}' +
       '.gq-resume-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:#0A2540}' +
@@ -452,5 +528,6 @@
     whatsappMessage: whatsappMessage, quoteText: quoteText, detailRows: detailRows,
     priceRows: priceRows, promoText: promoText, guaranteeText: guaranteeText,
     PENDING_NOTICE: PENDING_NOTICE,
+    lang: LANG, tr: tr, nDays: nDays, extraText: extraText,
   };
 })();

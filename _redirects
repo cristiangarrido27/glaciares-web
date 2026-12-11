@@ -9,6 +9,10 @@
 /pt/aluguel-de-carro-aeroporto-punta-arenas /pt/aluguel-de-carro-aeroporto-punta-arenas.html 200
 /pt/aluguel-de-carro-torres-del-paine      /pt/aluguel-de-carro-torres-del-paine.html      200
 /pt/condicoes                              /pt/condicoes.html                              200
+/en/buscar                                 /en/buscar.html                                 200
+/pt/buscar                                 /pt/buscar.html                                 200
+/en/reserva/adicionales                    /en/reserva-adicionales.html                    200
+/pt/reserva/adicionales                    /pt/reserva-adicionales.html                    200
 
 # Archivos internos: nunca públicos
 /PENDIENTES_POR_CONFIRMAR.md  /404.html  404!

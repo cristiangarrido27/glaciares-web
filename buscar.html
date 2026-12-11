@@ -272,6 +272,14 @@
   .steps-bar .step-sep{width:22px;height:2px;background:var(--slate-200);margin:0 6px;flex-shrink:0;}
   .steps-bar .step-sep.done{background:var(--green);}
   @media (max-width:640px){ .steps-bar .step-label{display:none;} .steps-bar .step.active .step-label{display:block;} }
+
+  /* Selector de idioma ES / EN / PT (mantiene la búsqueda al cambiar) */
+  .lang-switch{display:flex;gap:4px;margin-left:14px;font-size:12px;font-weight:800;}
+  .lang-switch a{padding:5px 7px;border-radius:7px;border:1px solid var(--slate-200,#e2e8f0);color:var(--slate-600,#475569);line-height:1;}
+  .lang-switch a:hover{border-color:var(--navy,#0A2540);color:var(--navy,#0A2540);}
+  .lang-switch a[aria-current="page"]{background:var(--navy,#0A2540);border-color:var(--navy,#0A2540);color:#fff;}
+  @media (max-width:900px){ .lang-switch{margin-left:auto;margin-right:10px;} }
+  .ef-lang{font-size:12.5px;color:var(--slate-500,#64748b);margin:-4px 0 10px;}
 </style>
 </head>
 <body>
@@ -294,6 +302,7 @@
       <a href="condiciones.html">Condiciones</a>
     </nav>
     <a href="index.html#buscador" class="header-cta">Nueva búsqueda</a>
+    <nav class="lang-switch" aria-label="Idioma"><a href="/buscar" hreflang="es" lang="es" title="Español" aria-current="page">ES</a><a href="/en/buscar" hreflang="en" lang="en" title="English">EN</a><a href="/pt/buscar" hreflang="pt" lang="pt" title="Português">PT</a></nav>
     <button id="menuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">☰</button>
   </div>
   <div id="mobileMenu">
@@ -456,6 +465,8 @@
 <script src="cotizacion.js"></script>
 <script src="analytics-config.js"></script>
 <script>
+/* Selector de idioma: lleva la misma búsqueda (fechas, vehículo, lugares) al otro idioma. */
+document.querySelectorAll('.lang-switch a').forEach(a => { a.href = a.getAttribute('href') + window.location.search; });
 document.getElementById('year').textContent = new Date().getFullYear();
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');

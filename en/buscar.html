@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Available cars | Glaciares Rent a Car</title>
+<meta name="description" content="Your car rental search results in Punta Arenas, Chile, with Glaciares Rent a Car.">
+<link rel="canonical" href="https://glaciaresrentacar.cl/en/buscar">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="https://glaciaresrentacar.cl/img/logo-glaciares-192.png">
+<link rel="apple-touch-icon" href="https://glaciaresrentacar.cl/img/logo-glaciares-192.png">
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:92px;}
+  body{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0A2540;background:#f8fafc;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  :focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px;}
+
+  :root{
+    --navy:#0A2540; --navy-dark:#071B30;
+    --accent:#00D4FF; --accent-dark:#00AFD6;
+    --green:#2E7D5B;
+    --slate-50:#f8fafc; --slate-100:#f1f5f9; --slate-200:#e2e8f0;
+    --slate-400:#94a3b8; --slate-500:#64748b; --slate-600:#475569;
+  }
+  .container{max-width:1180px;margin:0 auto;padding:0 20px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;padding:13px 22px;border-radius:12px;transition:.2s;font-size:14.5px;}
+  .btn-accent{background:var(--accent);color:var(--navy);}
+  .btn-accent:hover{background:var(--accent-dark);}
+  .btn-whatsapp{background:#25D366;color:#fff;}
+  .btn-whatsapp:hover{background:#1fb959;}
+  .btn-outline{border:1.5px solid var(--navy);color:var(--navy);font-weight:700;padding:11px 20px;border-radius:10px;}
+  .btn-outline:hover{background:var(--navy);color:#fff;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  /* Header (idéntico a portada) */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--slate-100);}
+  .header-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{height:44px;width:44px;border-radius:50%;object-fit:cover;}
+  .brand-text{font-weight:800;font-size:13px;line-height:1.25;}
+  .brand-text small{display:block;font-weight:600;font-size:10px;letter-spacing:.15em;color:var(--slate-500);}
+  nav.main-nav{display:flex;gap:22px;font-weight:600;font-size:13.5px;}
+  nav.main-nav a:hover{color:var(--accent-dark);}
+  .header-cta{background:var(--accent);color:var(--navy);font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:10px;}
+  .menu-btn{display:none;background:none;border:none;font-size:24px;line-height:1;padding:4px;}
+  @media (max-width:900px){ nav.main-nav, .header-cta{display:none;} .menu-btn{display:block;} }
+  #mobileMenu{display:none;background:#fff;border-top:1px solid var(--slate-100);padding:16px 20px 20px;flex-direction:column;gap:2px;font-weight:600;font-size:15px;}
+  #mobileMenu a{padding:10px 4px;border-bottom:1px solid var(--slate-100);}
+  #mobileMenu.open{display:flex;}
+
+  /* Page layout */
+  .buscar-main{padding-top:92px;padding-bottom:60px;min-height:70vh;}
+  .buscar-grid{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start;}
+  @media (max-width:980px){ .buscar-grid{grid-template-columns:1fr;} }
+  /* En celular el resumen de la búsqueda ya aparece arriba (barra con "Modificar búsqueda"): no se repite, así los vehículos y sus totales quedan más arriba. */
+  @media (max-width:980px){ #searchSummary{display:none;} }
+
+  /* Panel de búsqueda (sticky en desktop) */
+  .search-panel{background:#fff;border:1px solid var(--slate-200);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(10,37,64,.06);}
+  @media (min-width:981px){ .search-panel{position:sticky;top:92px;} }
+  .search-panel h2{font-size:15px;font-weight:800;margin-bottom:14px;}
+  .sfield{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+  .sfield label{font-size:11px;font-weight:700;color:var(--slate-500);text-transform:uppercase;letter-spacing:.03em;}
+  .sfield select, .sfield input{border:1px solid var(--slate-200);border-radius:10px;padding:10px 11px;font-size:13.5px;font-family:inherit;color:var(--navy);width:100%;}
+  .sfield select:focus, .sfield input:focus{outline:2px solid var(--accent);border-color:var(--accent);}
+  .sfield.has-error select, .sfield.has-error input{border-color:#dc2626;}
+  .sfield-error{color:#b91c1c;font-size:11px;font-weight:600;display:none;}
+  .sfield.has-error .sfield-error{display:block;}
+  .same-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .same-row input{width:17px;height:17px;flex-shrink:0;}
+  .same-row label{font-size:12.5px;font-weight:600;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .airport-note-panel{background:#eff9ff;border:1px solid #bfe9f7;color:var(--navy);font-size:11.5px;font-weight:600;border-radius:8px;padding:8px 10px;margin-bottom:12px;display:none;}
+  .airport-note-panel.show{display:block;}
+  .btn-update{width:100%;background:var(--navy);color:#fff;font-weight:700;padding:13px;border-radius:10px;font-size:14px;margin-top:4px;}
+  .btn-update:hover{background:var(--navy-dark);}
+
+  /* Resumen móvil */
+  .mobile-summary{display:none;}
+  @media (max-width:980px){
+    .mobile-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--slate-200);border-radius:14px;padding:14px 16px;margin-bottom:16px;}
+    .mobile-summary .txt{font-size:12.5px;color:var(--slate-600);line-height:1.5;}
+    .mobile-summary .txt strong{color:var(--navy);}
+    .search-panel{display:none;}
+    .search-panel.open{display:block;margin-bottom:16px;}
+  }
+
+  /* Resumen claro de la búsqueda (fechas en español) */
+  .search-summary{background:#fff;border:1px solid var(--slate-200);border-radius:14px;padding:14px 18px;margin-bottom:16px;}
+  .search-summary dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 20px;margin:0;}
+  .search-summary dt{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--slate-500);}
+  .search-summary dd{font-size:13.5px;font-weight:700;color:var(--navy);margin:2px 0 0;}
+  .search-summary .invalid{color:#b91c1c;font-weight:700;font-size:13.5px;}
+
+  /* Resultados: header, filtros, orden */
+  .results-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;}
+  .results-count{font-size:15px;font-weight:800;color:var(--navy);}
+  .results-count span{font-weight:600;color:var(--slate-500);font-size:13px;display:block;margin-top:2px;}
+  .results-controls{display:flex;flex-wrap:wrap;gap:10px;}
+  .results-controls select{border:1px solid var(--slate-200);border-radius:10px;padding:9px 12px;font-size:13px;font-family:inherit;color:var(--navy);background:#fff;}
+  .cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .cat-tab{border:1px solid var(--slate-200);background:#fff;color:var(--navy);padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px;}
+  .cat-tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  /* Tarjetas de resultado */
+  .rcard{background:#fff;border:1px solid var(--slate-100);border-radius:16px;padding:16px;margin-bottom:16px;display:grid;grid-template-columns:180px 1fr 220px;gap:18px;box-shadow:0 1px 3px rgba(10,37,64,.06);opacity:0;transform:translateY(10px);animation:cardIn .45s ease forwards;}
+  @media (max-width:860px){ .rcard{grid-template-columns:1fr;} }
+  @keyframes cardIn{to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){ .rcard{animation:none;opacity:1;transform:none;} }
+  .rcard img{width:100%;height:130px;object-fit:cover;border-radius:12px;}
+  .rcard-cat{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--accent-dark);background:rgba(0,212,255,.12);padding:3px 9px;border-radius:99px;margin-bottom:6px;text-transform:uppercase;}
+  .rcard h3{font-size:16px;font-weight:800;}
+  .rcard-meta{color:var(--slate-500);font-size:12.5px;margin-top:4px;}
+  .rcard-avail{margin-top:8px;color:var(--slate-500);font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;}
+  .rcard-avail svg{width:13px;height:13px;color:var(--green);flex-shrink:0;}
+  .rcard-breakdown{border-top:1px dashed var(--slate-200);margin-top:10px;padding-top:8px;font-size:12px;color:var(--slate-600);}
+  .rcard-breakdown div{display:flex;justify-content:space-between;padding:2px 0;}
+  .rcard-price{display:flex;flex-direction:column;gap:8px;}
+  .price-box{border-radius:10px;padding:10px 14px;text-align:right;background:var(--slate-50);border:1px solid var(--slate-200);}
+  .price-box .plabel{font-size:10px;font-weight:800;letter-spacing:.3px;display:block;color:var(--slate-500);}
+  .price-box .pamount{font-size:19px;font-weight:800;color:var(--navy);}
+  .price-box .pamount-old{display:block;font-size:12.5px;color:var(--slate-400);text-decoration:line-through;font-weight:600;}
+  .price-box .psave{display:block;font-size:10.5px;color:var(--green);font-weight:800;margin-top:2px;}
+  .price-box .pbreak{display:block;font-size:11px;color:var(--slate-500);font-weight:600;margin-top:2px;line-height:1.35;}
+  .price-note{font-size:10.5px;color:var(--slate-400);text-align:right;}
+  .deposit-note{font-size:11px;color:var(--slate-500);text-align:right;}
+  .rcard-actions{display:flex;flex-direction:column;gap:8px;}
+  .btn-confirm{background:#25D366;color:#fff;font-weight:700;padding:11px;border-radius:10px;font-size:13px;text-align:center;}
+  .btn-confirm:hover{background:#1fb959;}
+  .btn-pay{background:var(--accent);color:var(--navy);font-weight:700;padding:11px;border-radius:10px;font-size:13px;text-align:center;}
+  .btn-pay:hover{background:var(--accent-dark);}
+  /* Botón dorado "precio especial pago adelantado" (estilo pedido, inspirado en Matu Rent a Car) */
+  .btn-pay.btn-pay-special{background:linear-gradient(180deg,#e0b940,#a9821c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:11px;min-height:52px;line-height:1.25;}
+  .btn-pay.btn-pay-special:hover{background:linear-gradient(180deg,#c29f2f,#977117);}
+  .btn-pay-special .bps-label{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-shadow:0 1px 1px rgba(0,0,0,.15);}
+  .btn-pay-special .bps-amount{font-size:19px;font-weight:800;}
+  /* Botón "abono mínimo" (pago parcial de 1 día para asegurar el cupo, sin descuento) */
+  .btn-pay.btn-pay-deposit{background:#fff;border:1.5px solid var(--navy);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 11px;min-height:52px;line-height:1.25;}
+  .btn-pay.btn-pay-deposit:hover{background:var(--slate-50);}
+  .btn-pay-deposit .bpd-label{font-size:10.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;}
+  .btn-pay-deposit .bpd-amount{font-size:17px;font-weight:800;}
+  .pay-note{font-size:10.5px;color:var(--slate-500);text-align:center;margin-top:-2px;line-height:1.4;}
+
+  /* Botones de pago bloqueados (antes de que Glaciares confirme disponibilidad):
+     siguen visibles y con el monto a la vista, pero al hacer clic solo abren el
+     modal de validación de código — nunca inician Webpay directamente. */
+  .btn-pay.locked{opacity:.92;position:relative;}
+  .btn-pay.locked::after{content:'🔒';position:absolute;top:6px;right:8px;font-size:11px;filter:grayscale(1) brightness(2);}
+  .lock-note{font-size:10.5px;color:#9a3412;text-align:center;margin-top:-2px;line-height:1.4;font-weight:700;}
+
+  /* Tarjeta de reserva confirmada: único lugar donde el pago real está habilitado */
+  .confirmed-card{background:#f0fdf4;border:2px solid var(--green);border-radius:16px;padding:20px;margin-bottom:20px;}
+  .confirmed-card h3{font-size:16px;font-weight:800;color:#166534;margin-bottom:2px;}
+  .confirmed-card .cc-sub{font-size:12.5px;color:#166534;margin-bottom:14px;}
+  .confirmed-card .cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:700px){ .confirmed-card .cc-grid{grid-template-columns:1fr;} }
+  .cc-option{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:14px;}
+  .cc-option .cc-label{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--slate-500);display:block;margin-bottom:6px;}
+  .cc-option .cc-row{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0;color:var(--slate-600);}
+  .cc-option .cc-row.old{text-decoration:line-through;color:var(--slate-400);}
+  .cc-option .cc-charge{font-size:20px;font-weight:800;color:var(--navy);margin:8px 0;}
+  .cc-guarantee{grid-column:1 / -1;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:12px;color:#92400e;font-weight:600;}
+  .cc-error{color:#b91c1c;font-size:12.5px;font-weight:600;margin-top:8px;display:none;}
+
+  .extras-panel{background:#fff;border:1px solid var(--slate-200);border-radius:14px;padding:16px 18px;margin-bottom:18px;}
+  .extras-panel h2{font-size:15px;font-weight:800;margin-bottom:2px;}
+  .extras-panel .muted{color:var(--slate-500);font-size:12.5px;margin-bottom:10px;}
+  .extras-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .extra-chip{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--navy);white-space:nowrap;}
+  .extra-chip strong{font-weight:800;}
+
+  /* Aviso de urgencia: incentiva a pagar ahora para asegurar el % de descuento real
+     (no inventamos un conteo de unidades restantes, solo destacamos el ahorro real). */
+  .urgency-banner{display:flex;align-items:flex-start;gap:12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px 16px;margin-bottom:16px;}
+  .urgency-banner strong{display:block;color:#9a3412;font-size:14px;margin-bottom:2px;}
+  .urgency-banner p{color:#c2410c;font-size:12.5px;margin:0;line-height:1.4;}
+  .urgency-icon{width:22px;height:22px;flex-shrink:0;margin-top:1px;animation:urgencyColor 2.4s ease-in-out infinite;}
+  @keyframes urgencyColor{0%,100%{color:#f97316;}33%{color:#ef4444;}66%{color:#eab308;}}
+  @media (prefers-reduced-motion: reduce){ .urgency-icon{animation:none;color:#f97316;} }
+
+  /* Skeleton */
+  .skeleton-card{background:#fff;border:1px solid var(--slate-100);border-radius:16px;padding:16px;margin-bottom:16px;height:162px;overflow:hidden;position:relative;}
+  .skeleton-card::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--slate-100) 25%,var(--slate-200) 37%,var(--slate-100) 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite;}
+  @keyframes shimmer{0%{background-position:100% 0;}100%{background-position:0 0;}}
+  @media (prefers-reduced-motion: reduce){ .skeleton-card::after{animation:none;} }
+  .loading-msg{text-align:center;color:var(--slate-500);font-size:13.5px;margin-bottom:14px;}
+  .loading-wa{display:inline-block;background:#25D366;color:#fff;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;text-decoration:none;}
+
+  .empty-state{text-align:center;background:#fff;border:1px solid var(--slate-100);border-radius:16px;padding:44px 24px;}
+  .empty-state h3{font-size:17px;font-weight:800;margin-bottom:8px;}
+  .empty-state p{color:var(--slate-500);font-size:14px;margin-bottom:20px;}
+  .empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+
+  /* Footer */
+  footer{background:var(--navy);color:#cbd5e1;padding-top:44px;padding-bottom:24px;margin-top:20px;}
+  .footer-inner{text-align:center;font-size:12px;color:#94a3b8;}
+  .footer-inner a{color:var(--accent);font-weight:600;}
+
+  /* WhatsApp flotante (idéntico a portada) */
+  .wa-float-wrap{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;}
+  .wa-float{position:relative;background:radial-gradient(circle at 32% 28%, #4be08a 0%, #25D366 42%, #1fa855 100%);color:#fff;height:56px;width:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.32), inset 0 -3px 5px rgba(0,0,0,.25), inset 0 2px 3px rgba(255,255,255,.5);border:2.5px solid rgba(255,255,255,.85);opacity:0;transform:translateY(16px) scale(.9);animation:waEnter .5s ease .3s forwards;}
+  .wa-float:focus-visible{outline:3px solid var(--navy-dark);outline-offset:3px;}
+  @keyframes waEnter{to{opacity:1;transform:translateY(0) scale(1);}}
+  .wa-float.pulse{animation:waEnter .5s ease forwards, waPulse 1.6s ease-out;}
+  @keyframes waPulse{0%{box-shadow:0 8px 22px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.55);}100%{box-shadow:0 8px 22px rgba(0,0,0,.28),0 0 0 16px rgba(37,211,102,0);}}
+  .wa-tooltip{position:absolute;right:64px;bottom:14px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transform:translateX(6px);transition:opacity .18s,transform .18s;}
+  .wa-tooltip::after{content:'';position:absolute;right:-5px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left-color:var(--navy);}
+  @media (min-width:641px){ .wa-float:hover .wa-tooltip, .wa-float:focus-visible .wa-tooltip{opacity:1;transform:translateX(0);} }
+  @media (max-width:640px){ .wa-tooltip{display:none;} }
+  @media (prefers-reduced-motion: reduce){ .wa-float{animation:none !important;opacity:1;transform:none;} .wa-float.pulse{animation:none !important;} }
+  @media (max-width:640px){ .wa-float-wrap{right:16px;bottom:16px;} .wa-float{height:52px;width:52px;} }
+
+  /* Modales (reserva + pago, reutilizando flujo Webpay existente) */
+  .modal-overlay{position:fixed;inset:0;background:rgba(10,37,64,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.hidden{display:none;}
+  .modal-box{background:#fff;border-radius:18px;padding:28px;max-width:420px;width:100%;max-height:88vh;overflow-y:auto;}
+  .modal-box h3{font-size:18px;font-weight:800;margin-bottom:4px;}
+  .modal-box .modal-sub{color:var(--slate-500);font-size:13px;margin-bottom:18px;}
+  .modal-box input{width:100%;border:1px solid var(--slate-200);border-radius:10px;padding:11px 13px;font-size:14px;margin-bottom:12px;font-family:inherit;}
+  .modal-box .modal-actions{display:flex;gap:10px;margin-top:6px;}
+  .modal-box .modal-actions button{flex:1;padding:12px;border-radius:10px;font-weight:700;font-size:14px;}
+  .modal-cancel{background:var(--slate-100);color:var(--navy);}
+  .modal-confirm{background:var(--accent);color:var(--navy);}
+  .modal-confirm:hover{background:var(--accent-dark);}
+  .modal-summary{background:var(--slate-50);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px;}
+  .modal-summary div{display:flex;justify-content:space-between;padding:2px 0;gap:10px;}
+
+  /* Modal "Personaliza tu reserva" (selector de adicionales) */
+  .personalize-box{max-width:480px;}
+  .personalize-extras{display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+  .personalize-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:10px 12px;}
+  .personalize-item .pi-info{display:flex;align-items:flex-start;gap:9px;}
+  .personalize-item .pi-info input[type="checkbox"]{width:18px;height:18px;margin-top:2px;flex-shrink:0;}
+  .personalize-item .pi-text strong{display:block;font-size:13.5px;}
+  .personalize-item .pi-text span{display:block;font-size:11.5px;color:var(--slate-500);margin-top:1px;}
+  .personalize-item .pi-qty{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+  .personalize-item .pi-qty button{width:26px;height:26px;border-radius:8px;background:var(--slate-200);font-weight:800;font-size:15px;line-height:1;}
+  .personalize-item .pi-qty span{min-width:16px;text-align:center;font-weight:700;font-size:13px;}
+  .personalize-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--slate-200);padding-top:12px;margin-top:4px;font-size:14px;font-weight:700;}
+  .personalize-total strong{font-size:19px;color:var(--navy);}
+  .quote-box{max-width:480px;}
+  .extra-row{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--slate-100);border-radius:12px;padding:12px;margin-bottom:10px;}
+  .extra-row .extra-info{flex:1;}
+  .extra-row .extra-info strong{font-size:13.5px;display:block;}
+  .extra-row .extra-info span{font-size:12px;color:var(--slate-500);}
+  .extra-row .extra-price{font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap;margin-top:2px;display:block;}
+  .extra-control{flex-shrink:0;display:flex;align-items:center;gap:8px;}
+  .extra-control input[type=checkbox]{width:18px;height:18px;margin:0;}
+  .qty-stepper{display:flex;align-items:center;gap:8px;}
+  .qty-stepper button{width:26px;height:26px;border-radius:8px;background:var(--slate-100);font-weight:800;color:var(--navy);}
+  .qty-stepper span{min-width:16px;text-align:center;font-weight:700;}
+  .quote-total-box{background:var(--slate-50);border-radius:12px;padding:14px;margin-top:6px;font-size:13.5px;}
+  .quote-total-box div{display:flex;justify-content:space-between;padding:3px 0;}
+  .quote-total-box .grand{font-size:17px;font-weight:800;color:var(--navy);border-top:1px solid var(--slate-200);margin-top:6px;padding-top:8px;}
+  .quote-extra-note{font-size:11.5px;color:var(--slate-500);margin:-4px 0 12px;}
+
+  /* Indicador de pasos del flujo de reserva (1. Búsqueda 2. Vehículo 3. Adicionales
+     4. Confirmación y pago). Se usa en /buscar y en /reserva/adicionales. */
+  .steps-bar{display:flex;align-items:center;gap:0;margin-bottom:18px;overflow-x:auto;padding-bottom:2px;}
+  .steps-bar .step{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .steps-bar .step-num{width:26px;height:26px;border-radius:50%;background:var(--slate-200);color:var(--slate-500);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .steps-bar .step-label{font-size:12px;font-weight:700;color:var(--slate-500);white-space:nowrap;}
+  .steps-bar .step.done .step-num{background:var(--green);color:#fff;}
+  .steps-bar .step.done .step-label{color:var(--navy);}
+  .steps-bar .step.active .step-num{background:var(--navy);color:#fff;}
+  .steps-bar .step.active .step-label{color:var(--navy);font-weight:800;}
+  .steps-bar .step-sep{width:22px;height:2px;background:var(--slate-200);margin:0 6px;flex-shrink:0;}
+  .steps-bar .step-sep.done{background:var(--green);}
+  @media (max-width:640px){ .steps-bar .step-label{display:none;} .steps-bar .step.active .step-label{display:block;} }
+
+  /* Selector de idioma ES / EN / PT (mantiene la búsqueda al cambiar) */
+  .lang-switch{display:flex;gap:4px;margin-left:14px;font-size:12px;font-weight:800;}
+  .lang-switch a{padding:5px 7px;border-radius:7px;border:1px solid var(--slate-200,#e2e8f0);color:var(--slate-600,#475569);line-height:1;}
+  .lang-switch a:hover{border-color:var(--navy,#0A2540);color:var(--navy,#0A2540);}
+  .lang-switch a[aria-current="page"]{background:var(--navy,#0A2540);border-color:var(--navy,#0A2540);color:#fff;}
+  @media (max-width:900px){ .lang-switch{margin-left:auto;margin-right:10px;} }
+  .ef-lang{font-size:12.5px;color:var(--slate-500,#64748b);margin:-4px 0 10px;}
+</style>
+</head>
+<body>
+
+<a href="#buscar-resultados" class="sr-only">Skip to results</a>
+
+<header>
+  <div class="header-inner">
+    <a href="/en/" class="brand">
+      <img src="https://glaciaresrentacar.cl/img/logo-glaciares.webp" alt="Glaciares Rent a Car logo" width="44" height="44">
+      <span class="brand-text">GLACIARES<small>RENT A CAR</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/en/#inicio">Home</a>
+      <a href="/en/#buscador">Get a quote</a>
+      <a href="/en/#flota">Fleet</a>
+      <a href="/en/#servicios">Extras</a>
+      <a href="/en/#preguntas">FAQ</a>
+      <a href="/en/#contacto">Contact</a>
+      <a href="/en/rental-terms">Rental terms</a>
+    </nav>
+    <a href="/en/#buscador" class="header-cta">New search</a>
+    <nav class="lang-switch" aria-label="Language"><a href="/buscar" hreflang="es" lang="es" title="Español">ES</a><a href="/en/buscar" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="/pt/buscar" hreflang="pt" lang="pt" title="Português">PT</a></nav>
+    <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </div>
+  <div id="mobileMenu">
+    <a href="/en/#inicio">Home</a><a href="/en/#buscador">Get a quote</a><a href="/en/#flota">Fleet</a>
+    <a href="/en/#servicios">Extras</a><a href="/en/#preguntas">FAQ</a>
+    <a href="/en/#contacto">Contact</a><a href="/en/rental-terms">Rental terms</a>
+  </div>
+</header>
+
+<main class="buscar-main">
+  <div class="container">
+
+    <!-- Resumen compacto en móvil -->
+    <div class="mobile-summary">
+      <div class="txt" id="mobileSummaryText"></div>
+      <button type="button" class="btn-outline" id="toggleSearchPanel" style="white-space:nowrap;padding:9px 14px;font-size:12.5px;">Change search</button>
+    </div>
+
+    <div class="buscar-grid">
+      <!-- Panel de búsqueda (sticky en desktop) -->
+      <aside class="search-panel" id="searchPanel">
+        <h2>Change your search</h2>
+        <form id="updateForm" novalidate>
+          <div class="sfield" id="f-pickupPlace">
+            <label for="u-pickupPlace">Pick-up location</label>
+            <select id="u-pickupPlace">
+              <option value="agency_punta_arenas">Our office in Punta Arenas (city)</option>
+              <option value="punta_arenas_airport">Pdte. Carlos Ibáñez del Campo Airport</option>
+              <option value="hotel_punta_arenas">Hotel or accommodation (subject to confirmation)</option>
+            </select>
+          </div>
+          <div class="same-row">
+            <input type="checkbox" id="u-sameLugar">
+            <label for="u-sameLugar">Return to the same place</label>
+          </div>
+          <div class="sfield" id="f-dropoffPlace" style="display:none;">
+            <label for="u-dropoffPlace">Drop-off location</label>
+            <select id="u-dropoffPlace">
+              <option value="agency_punta_arenas">Our office in Punta Arenas (city)</option>
+              <option value="punta_arenas_airport">Pdte. Carlos Ibáñez del Campo Airport</option>
+              <option value="hotel_punta_arenas">Hotel or accommodation (subject to confirmation)</option>
+              <option value="custom_location">Other place (subject to approval)</option>
+            </select>
+          </div>
+          <div class="sfield" id="f-dropoffOther" style="display:none;">
+            <label for="u-dropoffOther">Enter the drop-off location</label>
+            <input type="text" id="u-dropoffOther">
+          </div>
+          <p class="airport-note-panel" id="u-airportNote">Airport service: CLP 20,000 per leg. Pick-up and drop-off at the airport: CLP 30,000 in total.</p>
+          <div class="two-col">
+            <div class="sfield" id="f-fromDate"><label for="u-fromDate">Pick-up</label><input type="date" id="u-fromDate"></div>
+            <div class="sfield" id="f-fromTime"><label for="u-fromTime">Time</label><input type="time" id="u-fromTime"></div>
+          </div>
+          <div class="two-col">
+            <div class="sfield" id="f-toDate"><label for="u-toDate">Drop-off</label><input type="date" id="u-toDate"></div>
+            <div class="sfield" id="f-toTime"><label for="u-toTime">Time</label><input type="time" id="u-toTime"></div>
+          </div>
+          <div class="sfield">
+            <label for="u-argentina">Trip to Argentina</label>
+            <select id="u-argentina"><option value="no">No</option><option value="si">Yes, I need a permit</option></select>
+          </div>
+          <div class="sfield">
+            <label for="u-passengers">Passengers</label>
+            <select id="u-passengers">
+              <option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option>
+              <option value="4">4 passengers</option><option value="5">5 passengers</option><option value="6">6 passengers</option>
+              <option value="7">7 passengers</option><option value="8">8 passengers</option><option value="9">9 passengers</option>
+            </select>
+          </div>
+          <div class="sfield">
+            <label for="u-destination">Main destination</label>
+            <select id="u-destination">
+              <option value="">Choose a destination</option>
+              <option value="punta-arenas">Punta Arenas</option>
+              <option value="puerto-natales">Puerto Natales</option>
+              <option value="torres-del-paine">Torres del Paine</option>
+              <option value="porvenir">Porvenir</option>
+              <option value="tierra-del-fuego">Tierra del Fuego</option>
+              <option value="el-calafate">El Calafate</option>
+              <option value="ushuaia">Ushuaia</option>
+              <option value="otro">Other destination</option>
+            </select>
+          </div>
+          <div class="sfield" id="f-destinationOther" style="display:none;">
+            <label for="u-destinationOther">Tell us your destination</label>
+            <input type="text" id="u-destinationOther">
+          </div>
+          <div class="sfield">
+            <label for="u-promo">Promo code</label>
+            <input type="text" id="u-promo" placeholder="Optional">
+          </div>
+          <button type="submit" class="btn-update">UPDATE SEARCH</button>
+        </form>
+      </aside>
+
+      <!-- Resultados -->
+      <section id="buscar-resultados">
+        <nav class="steps-bar" aria-label="Booking progress">
+          <div class="step done"><span class="step-num">✓</span><span class="step-label">Search</span></div>
+          <div class="step-sep done"></div>
+          <div class="step active"><span class="step-num">2</span><span class="step-label">Car</span></div>
+          <div class="step-sep"></div>
+          <div class="step"><span class="step-num">3</span><span class="step-label">Extras</span></div>
+          <div class="step-sep"></div>
+          <div class="step"><span class="step-num">4</span><span class="step-label">Confirmation and payment</span></div>
+        </nav>
+        <div class="search-summary" id="searchSummary"></div>
+        <div class="results-head">
+          <div class="results-count" id="resultsCount">Searching…</div>
+          <div class="results-controls">
+            <select id="sortSelect" aria-label="Sort by">
+              <option value="recomendados">Recommended</option>
+              <option value="menor-precio">Lowest price</option>
+              <option value="mayor-precio">Highest price</option>
+            </select>
+            <select id="priceFilter" aria-label="Filter by price">
+              <option value="todos">Any price</option>
+              <option value="hasta40">Up to CLP 40,000/day</option>
+              <option value="hasta50">Up to CLP 50,000/day</option>
+              <option value="mas50">Over CLP 50,000/day</option>
+            </select>
+          </div>
+        </div>
+        <div class="cat-tabs" id="catTabs">
+          <button class="cat-tab active" data-cat="todos">All</button>
+          <button class="cat-tab" data-cat="citycar">Citycar</button>
+          <button class="cat-tab" data-cat="suv">SUV</button>
+        </div>
+        <div class="loading-msg" id="loadingMsg">
+          <p style="margin:0 0 8px;">We are looking for available cars. This may take a few seconds.</p>
+          <a class="loading-wa" id="loadingWa" href="https://wa.me/56983335924?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20a%20rental%20car." target="_blank" rel="noopener" data-track="whatsapp-espera">Don't want to wait? Get a quote on WhatsApp</a>
+        </div>
+        <div class="urgency-banner" id="urgencyBanner" style="display:none">
+          <svg class="urgency-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div>
+            <strong>Get the special price!</strong>
+            <p>Pay in full now and get 5% off the rental. If you rent for 6 days or more, the 6×5 offer applies: we show you the better option (they cannot be combined).</p>
+          </div>
+        </div>
+        <div id="resultsList"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Glaciares Rent a Car — <a href="/en/">Back to home</a> · <a href="/en/rental-terms">Rental terms</a></p>
+  </div>
+</footer>
+
+<div class="wa-float-wrap">
+  <a href="https://wa.me/56983335924?text=Hi%2C%20I%20need%20help%20with%20a%20rental%20car%20quote%20at%20Glaciares%20Rent%20a%20Car." target="_blank" rel="noopener" class="wa-float" id="waFloat" aria-label="Chat on WhatsApp" data-track="whatsapp-float">
+    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 004.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2z"/></svg>
+    <span class="wa-tooltip">Need help? Message us</span>
+  </a>
+</div>
+
+<script src="/config.js"></script>
+<script src="/cotizacion.js"></script>
+<script src="/analytics-config.js"></script>
+<script>
+/* Selector de idioma: lleva la misma búsqueda (fechas, vehículo, lugares) al otro idioma. */
+document.querySelectorAll('.lang-switch a').forEach(a => { a.href = a.getAttribute('href') + window.location.search; });
+document.getElementById('year').textContent = new Date().getFullYear();
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+const cfg = window.GLACIARES_CONFIG || { AIRPORT_FEE_LEG: 20000, AIRPORT_FEE_ROUNDTRIP: 30000, ARGENTINA_PERMIT_FEE: 120000, MIN_DEPOSIT: 500000 };
+const WA_NUMBER = (cfg.WHATSAPP_NUMBER) || '56983335924';
+
+// Escapa cualquier texto que venga del servidor (código de reserva, nombre de
+// vehículo, mensajes de error) antes de insertarlo vía innerHTML.
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+/* ---- WhatsApp flotante: pulso leve, se detiene con hover/foco, respeta reduced-motion ---- */
+const waFloat = document.getElementById('waFloat');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!prefersReducedMotion) {
+  let waPulsePaused = false;
+  waFloat.addEventListener('mouseenter', () => waPulsePaused = true);
+  waFloat.addEventListener('mouseleave', () => waPulsePaused = false);
+  waFloat.addEventListener('focus', () => waPulsePaused = true);
+  waFloat.addEventListener('blur', () => waPulsePaused = false);
+  setInterval(() => {
+    if (waPulsePaused) return;
+    waFloat.classList.remove('pulse');
+    void waFloat.offsetWidth;
+    waFloat.classList.add('pulse');
+  }, 13000);
+}
+
+// Identificadores internos estables de lugar (2026-08-30): el nombre visible
+// ("Agencia en Punta Arenas (ciudad)", etc.) nunca se usa para calcular
+// cargos — solo estos ids. Los ids antiguos (agencia/aeropuerto/hotel/otro)
+// se siguen aceptando por si queda un enlace o un sessionStorage viejo dando
+// vueltas; se normalizan a los nuevos apenas se leen.
+const LEGACY_PLACE_ID_MAP = { agencia: 'agency_punta_arenas', aeropuerto: 'punta_arenas_airport', hotel: 'hotel_punta_arenas', otro: 'custom_location' };
+function normalizePlaceId(raw) {
+  return LEGACY_PLACE_ID_MAP[raw] || raw;
+}
+const PLACE_LABELS = {
+  agency_punta_arenas: 'Our office in Punta Arenas (city)',
+  punta_arenas_airport: 'Presidente Carlos Ibáñez del Campo Airport',
+  hotel_punta_arenas: 'Hotel or accommodation in Punta Arenas (subject to confirmation)',
+  custom_location: 'Other place (subject to approval)',
+};
+const money = (n) => GlaciaresCotizacion.money(n);
+const nDays = (n) => GlaciaresCotizacion.nDays(n);
+const DESTINATION_LABELS = {};
+(cfg.DESTINATIONS || []).forEach(d => { DESTINATION_LABELS[d.id] = d.id === 'otro' ? 'Other destination' : d.label; });
+if (!Object.keys(DESTINATION_LABELS).length) {
+  Object.assign(DESTINATION_LABELS, {
+    'punta-arenas': 'Punta Arenas', 'puerto-natales': 'Puerto Natales', 'torres-del-paine': 'Torres del Paine',
+    porvenir: 'Porvenir', 'tierra-del-fuego': 'Tierra del Fuego', 'el-calafate': 'El Calafate',
+    ushuaia: 'Ushuaia', otro: 'Other destination',
+  });
+}
+const MESES_ES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function fechaHoraLarga(dateStr, timeStr) {
+  if (!dateStr) return '—';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  if (!y || !m || !d) return dateStr;
+  return `${MESES_ES[m - 1]} ${d}, ${y}${timeStr ? ' at ' + timeStr : ''}`;
+}
+function destinationLabel(state) {
+  if (!state.destination) return '—';
+  if (state.destination === 'otro') return state.destinationOther || 'Other destination (not specified)';
+  return DESTINATION_LABELS[state.destination] || state.destination;
+}
+function dropOffLabel(state) {
+  return normalizePlaceId(state.dropOffPlace) === 'custom_location' ? (state.dropOffOther || 'Other place (not specified)') : (PLACE_LABELS[normalizePlaceId(state.dropOffPlace)] || state.dropOffPlace);
+}
+
+/* =====================================================================
+   LEER EL ESTADO DE BÚSQUEDA — nombres únicos usados en TODO el sitio:
+   pickUpDate, pickUpTime, dropOffDate, dropOffTime, pickUpPlace, dropOffPlace,
+   dropOffOther, passengers, destination, destinationOther, argentina, promoCode.
+
+   Prioridad: 1) parámetros válidos de la URL  2) búsqueda anterior guardada
+   (sessionStorage)  3) valores por defecto — SOLO si no hay ninguna de las dos
+   anteriores. Nunca se reemplaza un parámetro válido de la URL por la fecha
+   de hoy.
+   ===================================================================== */
+const SEARCH_STORAGE_KEY = 'glaciares_last_search';
+
+function readSearchState() {
+  const p = new URLSearchParams(window.location.search);
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(SEARCH_STORAGE_KEY) || '{}'); } catch (err) { saved = {}; }
+
+  // Fecha LOCAL (antes UTC: después de las 21:00 en Chile bloqueaba el día actual).
+  const todayISO = window.GlaciaresCotizacion ? GlaciaresCotizacion.localISO() : new Date().toISOString().slice(0, 10);
+  const tomorrowISO = window.GlaciaresCotizacion ? GlaciaresCotizacion.addDaysISO(todayISO, 1) : new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+
+  function pick(key, fallback) {
+    const fromUrl = p.get(key);
+    if (fromUrl !== null && fromUrl !== '') return fromUrl;
+    if (saved[key] !== undefined && saved[key] !== null && saved[key] !== '') return saved[key];
+    return fallback;
+  }
+
+  const isValidDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00'));
+  const isValidTime = (s) => /^\d{2}:\d{2}$/.test(s);
+
+  let pickUpDate = pick('pickUpDate', todayISO);
+  if (!isValidDate(pickUpDate)) pickUpDate = todayISO;
+  let dropOffDate = pick('dropOffDate', tomorrowISO);
+  if (!isValidDate(dropOffDate)) dropOffDate = tomorrowISO;
+  let pickUpTime = pick('pickUpTime', '09:00');
+  if (!isValidTime(pickUpTime)) pickUpTime = '09:00';
+  let dropOffTime = pick('dropOffTime', '09:00');
+  if (!isValidTime(dropOffTime)) dropOffTime = '09:00';
+
+  const pickUpPlace = normalizePlaceId(pick('pickUpPlace', 'agency_punta_arenas'));
+  const dropOffPlace = normalizePlaceId(pick('dropOffPlace', pickUpPlace));
+
+  const result = {
+    pickUpDate, pickUpTime, dropOffDate, dropOffTime,
+    pickUpPlace, dropOffPlace,
+    dropOffOther: pick('dropOffOther', ''),
+    passengers: pick('passengers', '1'),
+    destination: pick('destination', ''),
+    destinationOther: pick('destinationOther', ''),
+    argentina: pick('argentina', 'no'),
+    promoCode: pick('promoCode', ''),
+  };
+
+  try { sessionStorage.setItem(SEARCH_STORAGE_KEY, JSON.stringify(result)); } catch (err) { /* sin almacenamiento disponible */ }
+  return result;
+}
+let state = readSearchState();
+
+/* Duración usando fecha + hora completas (antes se ignoraba la hora).
+   Cada bloque de 24 horas se cobra como un día completo. Duración inválida
+   (fechas iguales/anteriores, hora igual/anterior el mismo día) devuelve 0
+   y el llamador debe mostrar un estado de error, no seguir calculando. */
+function daysBetween(dateFrom, timeFrom, dateTo, timeTo) {
+  // Misma regla en todo el sitio: períodos de 24 h con 1 h de tolerancia.
+  if (window.GlaciaresCotizacion) return GlaciaresCotizacion.rentalDays(dateFrom, timeFrom, dateTo, timeTo);
+  const start = new Date(`${dateFrom}T${timeFrom || '00:00'}:00`);
+  const end = new Date(`${dateTo}T${timeTo || '00:00'}:00`);
+  if (isNaN(start) || isNaN(end)) return 0;
+  const diffMs = end - start;
+  if (diffMs <= 0) return 0;
+  return Math.ceil(diffMs / 86400000);
+}
+
+/* =====================================================================
+   PANEL DE BÚSQUEDA: precargar con los valores actuales
+   ===================================================================== */
+const uPickup = document.getElementById('u-pickupPlace');
+const uSame = document.getElementById('u-sameLugar');
+const uDropoffField = document.getElementById('f-dropoffPlace');
+const uDropoff = document.getElementById('u-dropoffPlace');
+const uDropoffOtherField = document.getElementById('f-dropoffOther');
+const uDropoffOther = document.getElementById('u-dropoffOther');
+const uAirportNote = document.getElementById('u-airportNote');
+const uFromDate = document.getElementById('u-fromDate');
+const uFromTime = document.getElementById('u-fromTime');
+const uToDate = document.getElementById('u-toDate');
+const uToTime = document.getElementById('u-toTime');
+const uArgentina = document.getElementById('u-argentina');
+const uPassengers = document.getElementById('u-passengers');
+const uDestination = document.getElementById('u-destination');
+const uDestinationOtherField = document.getElementById('f-destinationOther');
+const uDestinationOther = document.getElementById('u-destinationOther');
+const uPromo = document.getElementById('u-promo');
+
+function fillPanelFromState() {
+  uPickup.value = state.pickUpPlace;
+  const same = state.dropOffPlace === state.pickUpPlace && !state.dropOffOther;
+  uSame.checked = same;
+  uDropoff.value = ['agency_punta_arenas','punta_arenas_airport','hotel_punta_arenas','custom_location'].includes(state.dropOffPlace) ? state.dropOffPlace : 'custom_location';
+  uDropoffOther.value = state.dropOffOther;
+  uFromDate.value = state.pickUpDate;
+  uFromTime.value = state.pickUpTime;
+  uToDate.value = state.dropOffDate;
+  uToTime.value = state.dropOffTime;
+  uArgentina.value = state.argentina;
+  uPassengers.value = state.passengers || '1';
+  uDestination.value = state.destination || '';
+  uDestinationOther.value = state.destinationOther || '';
+  uPromo.value = state.promoCode;
+  updatePanelVisibility();
+}
+function updatePanelVisibility() {
+  const same = uSame.checked;
+  uDropoffField.style.display = same ? 'none' : '';
+  uDropoffOtherField.style.display = (!same && uDropoff.value === 'custom_location') ? '' : 'none';
+  uDestinationOtherField.style.display = uDestination.value === 'otro' ? '' : 'none';
+  // Un tramo corresponde solamente al retiro o solamente a la devolución del
+  // vehículo en el aeropuerto; si ambos ocurren en el aeropuerto, corresponde
+  // el valor combinado (nunca la suma de los dos tramos).
+  const pickupIsAirport = uPickup.value === 'punta_arenas_airport';
+  const effectiveDropoff = same ? uPickup.value : uDropoff.value;
+  const dropoffIsAirport = effectiveDropoff === 'punta_arenas_airport';
+  const leg = cfg.AIRPORT_FEE_LEG || 20000;
+  const roundtrip = cfg.AIRPORT_FEE_ROUNDTRIP || 30000;
+  if (pickupIsAirport && dropoffIsAirport) {
+    uAirportNote.textContent = `Airport service: pick-up and drop-off at the airport, total ${money(roundtrip)} (not charged per leg).`;
+  } else {
+    uAirportNote.textContent = `Airport service: ${money(leg)} per leg. One leg means pick-up only or drop-off only at the airport. If you need both pick-up and drop-off at the airport, the total is ${money(roundtrip)}.`;
+  }
+  uAirportNote.classList.toggle('show', pickupIsAirport || dropoffIsAirport);
+}
+uPickup.addEventListener('change', updatePanelVisibility);
+uSame.addEventListener('change', updatePanelVisibility);
+uDropoff.addEventListener('change', updatePanelVisibility);
+uDestination.addEventListener('change', updatePanelVisibility);
+fillPanelFromState();
+
+function renderSearchSummary() {
+  const days = daysBetween(state.pickUpDate, state.pickUpTime, state.dropOffDate, state.dropOffTime);
+  const box = document.getElementById('searchSummary');
+  if (days <= 0) {
+    box.innerHTML = `<p class="invalid">The drop-off date and time must be after pick-up. Fix your search to see available cars.</p>`;
+    document.getElementById('mobileSummaryText').innerHTML = `<span style="color:#b91c1c;font-weight:700;">Please check your search dates.</span>`;
+    return;
+  }
+  const rows = [
+    ['Pick-up', `${PLACE_LABELS[state.pickUpPlace] || state.pickUpPlace} · ${fechaHoraLarga(state.pickUpDate, state.pickUpTime)}`],
+    ['Drop-off', `${dropOffLabel(state)} · ${fechaHoraLarga(state.dropOffDate, state.dropOffTime)}`],
+    ['Duration', nDays(days)],
+    ['Passengers', state.passengers || '1'],
+    ['Destination', destinationLabel(state)],
+    ['Argentina', state.argentina === 'si' ? 'Yes' : 'No'],
+  ];
+  if (state.promoCode) rows.push(['Promo code', state.promoCode]);
+  box.innerHTML = `<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+
+  document.getElementById('mobileSummaryText').innerHTML =
+    `<strong>${fechaHoraLarga(state.pickUpDate, state.pickUpTime)}</strong> → <strong>${fechaHoraLarga(state.dropOffDate, state.dropOffTime)}</strong> (${nDays(days)})<br>${PLACE_LABELS[state.pickUpPlace] || ''} · ${state.passengers || 1} passenger${(state.passengers || 1) > 1 ? 's' : ''}${state.destination ? ' · ' + destinationLabel(state) : ''}`;
+}
+renderSearchSummary();
+
+document.getElementById('toggleSearchPanel').addEventListener('click', () => {
+  document.getElementById('searchPanel').classList.toggle('open');
+});
+
+document.getElementById('updateForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.querySelectorAll('.sfield').forEach(f => f.classList.remove('has-error'));
+  const errors = [];
+  const todayStr = window.GlaciaresCotizacion ? GlaciaresCotizacion.localISO() : new Date().toISOString().slice(0, 10);
+  if (!uFromDate.value || uFromDate.value < todayStr) errors.push('fromDate');
+  if (!uToDate.value || uToDate.value < uFromDate.value) errors.push('toDate');
+  if (uToDate.value === uFromDate.value && uToTime.value <= uFromTime.value) errors.push('toTime');
+  if (!uSame.checked && uDropoff.value === 'custom_location' && !uDropoffOther.value.trim()) errors.push('dropoffOther');
+  if (uDestination.value === 'otro' && !uDestinationOther.value.trim()) errors.push('destinationOther');
+  if (errors.length) {
+    errors.forEach(id => { const f = document.getElementById('f-' + id); if (f) f.classList.add('has-error'); });
+    return;
+  }
+  const dropOffPlace = uSame.checked ? uPickup.value : uDropoff.value;
+  const newState = {
+    pickUpDate: uFromDate.value, pickUpTime: uFromTime.value, dropOffDate: uToDate.value, dropOffTime: uToTime.value,
+    pickUpPlace: uPickup.value, dropOffPlace,
+    dropOffOther: (dropOffPlace === 'custom_location' && uDropoffOther.value.trim()) ? uDropoffOther.value.trim() : '',
+    passengers: uPassengers.value,
+    destination: uDestination.value,
+    destinationOther: uDestination.value === 'otro' ? uDestinationOther.value.trim() : '',
+    argentina: uArgentina.value,
+    promoCode: uPromo.value.trim(),
+  };
+  const params = new URLSearchParams();
+  Object.entries(newState).forEach(([key, val]) => { if (val) params.set(key, val); });
+  try { sessionStorage.setItem(SEARCH_STORAGE_KEY, JSON.stringify(newState)); } catch (err) { /* sin almacenamiento disponible */ }
+  window.location.href = '/en/buscar?' + params.toString();
+});
+
+/* =====================================================================
+   CATÁLOGO LOCAL DE VEHÍCULOS (mismos datos confirmados que la portada)
+   ===================================================================== */
+const IMG_BASE = 'https://glaciaresrentacar.cl/flota/';
+const FLEET = [
+  { id: 1, name: 'Suzuki Swift', price: 35000, priceHigh: 39000, cat: 'citycar', catLabel: 'Citycar', img: IMG_BASE + 'suzuki-swift.webp', deposit: 500000 },
+  { id: 2, name: 'Suzuki Dzire', price: 38000, priceHigh: 45000, cat: 'citycar', catLabel: 'Citycar', img: IMG_BASE + 'suzuki-dzire.webp', deposit: 500000 },
+  { id: 10, name: 'Hyundai Tucson ix35', price: 41000, priceHigh: 47000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-tucson-ix35.webp', deposit: 500000 },
+  { id: 3, name: 'Chevrolet Captiva', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'chevrolet-captiva.webp', deposit: 500000 },
+  { id: 12, name: 'Haval H6 Sport 1.5 Automático', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'haval-h6.webp', deposit: 500000 },
+  { id: 6, name: 'Kia Sorento', price: 43000, priceHigh: 49000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'kia-sorento.webp', deposit: 500000 },
+  { id: 7, name: 'Hyundai Tucson', price: 49000, priceHigh: 57000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-tucson.webp', deposit: 500000 },
+  { id: 11, name: 'JAC JS4 Luxury 1.5', price: 52000, priceHigh: 58000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'jac-js4.webp', deposit: 500000 },
+  { id: 8, name: 'Peugeot 3008', price: 54000, priceHigh: 59000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'peugeot-3008.webp', deposit: 500000 },
+  { id: 13, name: 'Hyundai Santa Fe Automático', price: 58000, priceHigh: 64000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-santa-fe.webp', deposit: 500000 },
+  { id: 9, name: 'Chevrolet Orlando', price: 59000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV · 7 seats', img: IMG_BASE + 'chevrolet-orlando.webp', deposit: 500000 },
+];
+
+const API_BASE = 'https://glaciares-reservas-backend.onrender.com';
+let merged = [];
+let currentCat = 'todos';
+let currentSort = 'recomendados';
+let currentPriceFilter = 'todos';
+let viewContentSent = false;
+
+async function loadResults() {
+  const days = daysBetween(state.pickUpDate, state.pickUpTime, state.dropOffDate, state.dropOffTime);
+  if (days <= 0) {
+    document.getElementById('loadingMsg').style.display = 'none';
+    renderResults();
+    return;
+  }
+  document.getElementById('resultsCount').textContent = 'Searching…';
+
+  // Mensaje de WhatsApp de espera con las fechas de la búsqueda.
+  const waWait = document.getElementById('loadingWa');
+  if (waWait) waWait.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi, I'd like a quote for a rental car from ${state.pickUpDate} to ${state.dropOffDate}.`)}`;
+
+  const buildMerged = (backendById) => FLEET.map(v => {
+    const b = backendById[v.id];
+    return {
+      ...v,
+      days,
+      // Tarifa promedio del período (cada día con la tarifa de su temporada).
+      pricePerDay: window.GlaciaresCotizacion ? GlaciaresCotizacion.rentalBreakdown(v, state.pickUpDate, days).avg : v.price,
+      subtotal: b ? b.basePrice : v.price * days,
+      discountPct: b ? b.discountPct : 0,
+      totalPrice: b ? b.totalPrice : v.price * days,
+      confirmedAvailability: !!b,
+    };
+  });
+
+  // El servidor de reservas puede tardar si estaba "dormido". No hacemos
+  // esperar al cliente: si en 2,5 s no responde, mostramos la flota con
+  // precios de tarifa y la actualizamos apenas llegue la respuesta real.
+  const backendPromise = fetch(`${API_BASE}/api/availability?from=${state.pickUpDate}&to=${state.dropOffDate}&category=todos`)
+    .then(r => r.ok ? r.json() : null)
+    .then(data => { const map = {}; ((data && data.results) || []).forEach(v => { map[v.id] = v; }); return map; })
+    .catch(() => ({}));
+  const TIMEOUT = Symbol('timeout');
+  const first = await Promise.race([backendPromise, new Promise(res => setTimeout(() => res(TIMEOUT), 2500))]);
+
+  if (first === TIMEOUT) {
+    merged = buildMerged({});
+    renderResults();
+    const lm = document.getElementById('loadingMsg');
+    if (lm) lm.querySelector('p').textContent = 'Showing reference rates. We are confirming availability…';
+    backendPromise.then(map => {
+      if (Object.keys(map).length) { merged = buildMerged(map); renderResults(); }
+      if (lm) lm.style.display = 'none';
+    });
+  } else {
+    merged = buildMerged(first);
+  }
+
+  if (first !== TIMEOUT) { document.getElementById('loadingMsg').style.display = 'none'; renderResults(); }
+
+  // ViewContent: el usuario vio la lista de vehículos (una vez por búsqueda,
+  // no en cada cambio de filtro u orden).
+  if (!viewContentSent) {
+    viewContentSent = true;
+    const disponibles = merged.filter(v => v.confirmedAvailability).length;
+    if (window.trackEvent) window.trackEvent('ver_vehiculos', {
+      from: state.pickUpDate,
+      to: state.dropOffDate,
+      results: disponibles || merged.length,
+    });
+  }
+}
+
+// Servicio de aeropuerto: se cobra POR TRAMO, nunca dos veces el mismo tramo.
+// Un solo tramo (retiro O devolución en aeropuerto) = AIRPORT_FEE_LEG.
+// Retiro Y devolución en aeropuerto = AIRPORT_FEE_ROUNDTRIP (nunca la suma de
+// los dos tramos, nunca CLP 40,000). Este cálculo es solo para MOSTRAR el monto
+// al cliente antes de escribir: el monto que realmente se cobra siempre lo
+// recalcula el backend a partir de los lugares guardados en la reserva.
+function airportServiceInfo() {
+  const pickupIsAirport = normalizePlaceId(state.pickUpPlace) === 'punta_arenas_airport';
+  const dropoffIsAirport = normalizePlaceId(state.dropOffPlace) === 'punta_arenas_airport';
+  const leg = cfg.AIRPORT_FEE_LEG || 20000;
+  const roundtrip = cfg.AIRPORT_FEE_ROUNDTRIP || 30000;
+  if (pickupIsAirport && dropoffIsAirport) return { type: 'airport_roundtrip', amount: roundtrip, label: 'retiro y devolución' };
+  if (pickupIsAirport) return { type: 'airport_pickup_only', amount: leg, label: 'retiro' };
+  if (dropoffIsAirport) return { type: 'airport_dropoff_only', amount: leg, label: 'devolución' };
+  return { type: 'no_airport_service', amount: 0, label: null };
+}
+function airportApplies() {
+  return airportServiceInfo().amount > 0;
+}
+function argentinaApplies() {
+  return state.argentina === 'si';
+}
+
+// El "subtotal estimado" de la tarjeta es SOLO el arriendo (días × precio/día,
+// con el descuento por reserva anticipada si el backend lo confirma). Los
+// adicionales, el aeropuerto y el permiso Argentina ya NO se muestran ni se
+// eligen acá: eso pasa a la pantalla "Personaliza tu reserva" del paso
+// siguiente (/reserva/adicionales), donde el backend vuelve a calcular todo.
+function computeCardSubtotal(v) {
+  return cardQuote(v).total;
+}
+// Total estimado de la tarjeta con el MISMO cálculo que el paso siguiente:
+// arriendo + aeropuerto (+ permiso Argentina) − promo que corresponda.
+// Los adicionales opcionales se eligen en el paso siguiente.
+function cardQuote(v) {
+  if (!window.GlaciaresCotizacion) {
+    const t = v.confirmedAvailability ? v.totalPrice : v.subtotal;
+    return { total: t, base: v.subtotal, days: v.days, airport: { amount: 0 }, extras: [], applied: null, prepay: null, guarantee: v.deposit };
+  }
+  return GlaciaresCotizacion.compute({
+    vehicle: v, pickUpDate: state.pickUpDate, pickUpTime: state.pickUpTime,
+    dropOffDate: state.dropOffDate, dropOffTime: state.dropOffTime,
+    pickUpPlace: state.pickUpPlace, dropOffPlace: state.dropOffPlace,
+    argentina: state.argentina, extras: [],
+    backendDiscountPct: v.confirmedAvailability && v.discountPct > 0 ? v.discountPct : undefined,
+  });
+}
+
+// Arma la URL de la siguiente etapa (/reserva/adicionales) con el vehículo
+// elegido y toda la búsqueda ya realizada, para no pedirle nada de nuevo al
+// cliente. La página de adicionales vuelve a leer y validar todo desde el
+// backend (nunca confía en los montos de esta URL).
+function buildAdicionalesUrl(v) {
+  const params = new URLSearchParams();
+  params.set('vehicleId', v.id);
+  Object.entries(state).forEach(([key, val]) => { if (val) params.set(key, val); });
+  return '/en/reserva/adicionales?' + params.toString();
+}
+
+function applyFiltersAndSort(list) {
+  let out = list.filter(v => currentCat === 'todos' || v.cat === currentCat);
+  if (currentPriceFilter === 'hasta40') out = out.filter(v => v.pricePerDay <= 40000);
+  else if (currentPriceFilter === 'hasta50') out = out.filter(v => v.pricePerDay <= 50000);
+  else if (currentPriceFilter === 'mas50') out = out.filter(v => v.pricePerDay > 50000);
+
+  if (currentSort === 'menor-precio') out = out.slice().sort((a, b) => a.pricePerDay - b.pricePerDay);
+  else if (currentSort === 'mayor-precio') out = out.slice().sort((a, b) => b.pricePerDay - a.pricePerDay);
+  return out;
+}
+
+function renderResults() {
+  renderSearchSummary();
+  const days = daysBetween(state.pickUpDate, state.pickUpTime, state.dropOffDate, state.dropOffTime);
+  const resultsList = document.getElementById('resultsList');
+
+  const urgencyBanner = document.getElementById('urgencyBanner');
+
+  if (days <= 0) {
+    if (urgencyBanner) urgencyBanner.style.display = 'none';
+    document.getElementById('resultsCount').innerHTML = `<span style="color:#b91c1c;">Invalid dates</span>`;
+    resultsList.innerHTML = `
+      <div class="empty-state">
+        <h3>Drop-off must be after pick-up.</h3>
+        <p>Fix the dates and times of your search to see available cars.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn-outline" id="emptyModify">CHANGE SEARCH</button>
+        </div>
+      </div>`;
+    const fixBtn = document.getElementById('emptyModify');
+    if (fixBtn) fixBtn.addEventListener('click', () => {
+      document.getElementById('searchPanel').classList.add('open');
+      document.getElementById('searchPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return;
+  }
+
+  const list = applyFiltersAndSort(merged);
+  document.getElementById('resultsCount').innerHTML =
+    `${list.length} ${list.length === 1 ? 'option found' : 'options found'}<span>${fechaHoraLarga(state.pickUpDate, state.pickUpTime)} → ${fechaHoraLarga(state.dropOffDate, state.dropOffTime)} · ${nDays(days)}</span>`;
+
+  if (list.length === 0) {
+    if (urgencyBanner) urgencyBanner.style.display = 'none';
+    resultsList.innerHTML = `
+      <div class="empty-state">
+        <h3>We couldn't find confirmed cars for this search.</h3>
+        <p>We can check other dates or find an alternative for your trip.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn-outline" id="emptyModify">CHANGE SEARCH</button>
+          <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi, I couldn\'t find available cars for my search from ' + state.pickUpDate + ' to ' + state.dropOffDate + '. Can you help me?')}" target="_blank" rel="noopener" class="btn btn-whatsapp" data-track="whatsapp-sin-resultados">ASK ON WHATSAPP</a>
+        </div>
+      </div>`;
+    const btn = document.getElementById('emptyModify');
+    if (btn) btn.addEventListener('click', () => {
+      document.getElementById('searchPanel').classList.add('open');
+      document.getElementById('searchPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return;
+  }
+
+  const quotes = {};
+  list.forEach(v => { quotes[v.id] = cardQuote(v); });
+  if (urgencyBanner) {
+    const any4x3 = list.some(v => quotes[v.id].applied);
+    const anyPrepay = list.some(v => quotes[v.id].prepay);
+    const G = window.GlaciaresCotizacion;
+    const pName = G ? G.promoName() : 'Promo 6×5';
+    const seas = quotes[list[0].id].season || {};
+    const seasonNote = seas.highDays
+      ? `<p><strong>Your dates ${seas.lowDays ? 'include' : 'are in'} high season</strong> (${G ? G.seasonText() : ''}): ${seas.lowDays ? `${nDays(seas.highDays)} at the high-season rate and ${seas.lowDays} at the low-season rate.` : 'totals use the high-season rate.'}</p>`
+      : '';
+    let html = '';
+    if (any4x3) html = `<strong>${pName} applied</strong><p>You rent ${days} days and pay for ${days - quotes[list[0].id].promo4x3.freeDays}: the saving is already deducted from each total. Airport service and extras are separate.</p>${seasonNote}`;
+    else if (anyPrepay) html = `<strong>Pay 100% in advance and save ${quotes[list[0].id].prepay.pct}% on the rental</strong><p>Payment becomes available once we confirm availability. Cannot be combined with other offers.</p>${seasonNote}`;
+    else if (seasonNote) html = `<strong>High-season rate</strong>${seasonNote}`;
+    urgencyBanner.querySelector('div').innerHTML = html;
+    urgencyBanner.style.display = html ? 'flex' : 'none';
+  }
+
+  resultsList.innerHTML = list.map((v, i) => {
+    const q = quotes[v.id];
+    const rateTxt = window.GlaciaresCotizacion ? GlaciaresCotizacion.rateText(q) : `${money(v.pricePerDay)}/day`;
+    const parts = (q.season && q.season.segments ? q.season.segments : [{ days: q.days, rate: v.pricePerDay }])
+      .map(sg => `${nDays(sg.days)} × ${money(sg.rate)}${sg.season === 'alta' ? ' (high season)' : ''}`);
+    if (q.applied) parts.push(`${GlaciaresCotizacion.promoName()} −${money(q.applied.savings)}`);
+    if (q.airport.amount) parts.push(`airport ${money(q.airport.amount)}`);
+    q.extras.forEach(e => parts.push(`${e.name.toLowerCase()} ${money(e.cost)}`));
+    const oldTotal = q.applied ? q.normal : null;
+    return `
+    <div class="rcard" style="animation-delay:${prefersReducedMotion ? 0 : Math.min(i, 6) * 70}ms;">
+      <img src="${v.img}" alt="${v.name}" loading="lazy" onerror="this.onerror=null;this.src='https://glaciaresrentacar.cl/img/logo-glaciares.webp';this.style.objectFit='contain';this.style.background='#f1f5f9';this.style.padding='20px';">
+      <div>
+        <span class="rcard-cat">${v.catLabel}</span>
+        <h3>${v.name}</h3>
+        <p class="rcard-meta">${nDays(v.days)} · ${rateTxt}</p>
+        <p class="rcard-avail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Availability subject to confirmation</p>
+      </div>
+      <div class="rcard-price">
+        <div class="price-box">
+          <span class="plabel">ESTIMATED TOTAL · ${nDays(q.days).toUpperCase()} · VAT INCLUDED</span>
+          ${oldTotal ? `<span class="pamount-old">${money(oldTotal)}</span>` : ''}
+          <span class="pamount">${money(q.total)}</span>
+          <span class="pbreak">${parts.map(x => `<span style="white-space:nowrap">${x}</span>`).join(' · ')}</span>
+          ${q.applied ? `<span class="psave">You save ${money(q.applied.savings)} with the ${GlaciaresCotizacion.promoName()}</span>` : ''}
+          ${q.prepay ? `<span class="psave">or ${money(q.prepay.total)} paying 100% in advance (−${q.prepay.pct}%)</span>` : ''}
+        </div>
+        <p class="deposit-note">Separate security deposit: ${money(q.guarantee)}${state.argentina === 'si' ? ' (trip to Argentina)' : ''} on a credit card. It is not part of the price and is not charged when you book.</p>
+        <div class="rcard-actions">
+          <button type="button" class="btn-confirm" data-vid="${v.id}">CHOOSE THIS CAR AND ADD EXTRAS</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  resultsList.querySelectorAll('.btn-confirm').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = merged.find(x => x.id === Number(btn.dataset.vid));
+      if (!v) return;
+      // AddToCart: eligió un vehículo concreto y pasa a personalizar.
+      if (window.trackEvent) window.trackEvent('elegir_vehiculo', {
+        vehicle: v.name || v.title || ('Vehículo ' + v.id),
+        id: v.id,
+        category: v.catLabel || v.cat || '',
+        value: v.confirmedAvailability ? v.totalPrice : v.subtotal, // mismo valor que antes (medición sin cambios)
+      });
+      window.location.href = buildAdicionalesUrl(v);
+    });
+  });
+}
+
+document.getElementById('catTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.cat-tab');
+  if (!btn) return;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  renderResults();
+});
+/* ---- Medición de clics de conversión (mismo mecanismo que la portada) ---- */
+const ADS_CONVERSION_TRACKS = ['whatsapp-float', 'whatsapp-sin-resultados', 'whatsapp-espera'];
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-track]');
+  if (el && window.trackEvent) window.trackEvent(el.dataset.track);
+  if (el && ADS_CONVERSION_TRACKS.includes(el.dataset.track) && window.reportAdsConversion) window.reportAdsConversion();
+  const tel = e.target.closest('a[href^="tel:"]');
+  if (tel && window.trackEvent) window.trackEvent('click_telefono');
+  const mail = e.target.closest('a[href^="mailto:"]');
+  if (mail && window.trackEvent) window.trackEvent('click_correo');
+});
+
+document.getElementById('sortSelect').addEventListener('change', (e) => { currentSort = e.target.value; renderResults(); });
+document.getElementById('priceFilter').addEventListener('change', (e) => { currentPriceFilter = e.target.value; renderResults(); });
+
+/* Skeleton mientras se prepara la búsqueda */
+const resultsListEl = document.getElementById('resultsList');
+resultsListEl.innerHTML = Array.from({ length: 3 }).map(() => '<div class="skeleton-card"></div>').join('');
+loadResults();
+
+/* La confirmación de disponibilidad, la selección de adicionales y el pago
+   (Webpay) ya no ocurren en esta página: todo eso pasa a /reserva/adicionales,
+   a la que se llega desde el único botón de cada tarjeta ("ELEGIR VEHÍCULO Y
+   PERSONALIZAR"). Esta página se limita a buscar y mostrar vehículos. */
+</script>
+</body>
+</html>

@@ -558,7 +558,6 @@
       <span class="booking-note" id="searchStatus"></span>
       <button type="submit" class="btn-search">BUSCAR VEÍCULOS</button>
     </div>
-    <p class="booking-lang-note">As páginas de resultados e pagamento estão em espanhol. Precisa de ajuda? <a href="https://wa.me/56983335924?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20a%20reserva%20online." target="_blank" rel="noopener" data-track="whatsapp-ayuda-idioma">Fale conosco pelo WhatsApp</a>.</p>
   </form>
 </div>
 
@@ -897,7 +896,7 @@
     </details>
     <details class="faq-item">
       <summary>Como pago minha reserva?<span class="faq-toggle">+</span></summary>
-      <p>Busque disponibilidade na seção "Orçamento", escolha seu veículo e as datas na página de resultados (em espanhol) e pague com segurança com cartão de crédito ou débito pelo Webpay (Transbank), ou peça a confirmação pelo WhatsApp.</p>
+      <p>Busque disponibilidade na seção "Orçamento", escolha seu veículo e as datas na página de resultados e pague com segurança com cartão de crédito ou débito pelo Webpay (Transbank), ou peça a confirmação pelo WhatsApp.</p>
     </details>
     <details class="faq-item">
       <summary>Posso retirar ou devolver o veículo no aeroporto?<span class="faq-toggle">+</span></summary>
@@ -1450,7 +1449,7 @@ searchForm.addEventListener('submit', (e) => {
   try { sessionStorage.setItem(SEARCH_STORAGE_KEY, JSON.stringify(searchState)); } catch (err) { /* almacenamiento no disponible: seguimos solo con la URL */ }
 
   if (window.trackEvent) window.trackEvent('cotizador_buscar', { from, to });
-  window.location.href = '/buscar?' + params.toString();
+  window.location.href = '/pt/buscar?' + params.toString();
 });
 
 /* ---- Medición de clics de conversión (WhatsApp, Cómo llegar, teléfono, correo) ----
