@@ -724,7 +724,7 @@ function wireArgentinaToggle() {
 async function loadExtrasAndQuote() {
   // Total inmediato con el catálogo de respaldo, sin esperar al servidor
   // (que puede tardar varios segundos si estaba "dormido").
-  extrasCatalog = (cfg.EXTRAS_FALLBACK || []).slice();
+  extrasCatalog = (cfg.EXTRAS_FALLBACK || []).filter(e => !GQ || GQ.extraFits(e, vehicleId));
   catalogSource = 'fallback';
   afterCatalogLoaded();
   try {
@@ -769,13 +769,14 @@ function priceText(def) {
 
 function renderAddonLists() {
   const silla = extraByNameIncludes('silla');
+  const deducible = extraByNameIncludes('deducible');
   const cristales = extraByNameIncludes('cristales');
   const neumaticos = extraByNameIncludes('neumátic') || extraByNameIncludes('neumatic');
   const conductor = extraByNameIncludes('conductor adicional');
   const horario = extraByNameIncludes('fuera de horario');
 
   // --- Protecciones (cristales, neumáticos): checkbox + "Ver condiciones" ---
-  const protections = [cristales, neumaticos].filter(Boolean);
+  const protections = [deducible, cristales, neumaticos].filter(Boolean);
   document.getElementById('protectionsCard').style.display = protections.length ? 'block' : 'none';
   document.getElementById('protectionsList').innerHTML = protections.map(def => {
     const checked = !!getExtraSel(def.id);
@@ -947,7 +948,7 @@ function renderSummary() {
 
   document.getElementById('guaranteeNote').innerHTML = c.argentinaGuarantee
     ? `<strong>Garantía (aparte del precio): ${money(c.guarantee)}</strong> para viajar a Argentina. Se deja con tarjeta de crédito; no es un pago del arriendo, no se cobra al reservar y se libera al recibir el vehículo conforme.`
-    : `<strong>Garantía (aparte del precio): ${money(c.guarantee)}</strong> con tarjeta de crédito. No es un pago del arriendo, no se cobra al reservar y se libera al recibir el vehículo conforme.`;
+    : `<strong>Garantía (aparte del precio): ${money(c.guarantee)}</strong> ${c.reducedGuarantee ? 'con deducible reducido, ' : ''}con tarjeta de crédito. No es un pago del arriendo, no se cobra al reservar y se libera al recibir el vehículo conforme.`;
 
   const conductorNote = document.getElementById('conductorVatBreakdown');
   if (conductorNote) {

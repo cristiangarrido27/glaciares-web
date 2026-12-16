@@ -727,7 +727,7 @@ function wireArgentinaToggle() {
 async function loadExtrasAndQuote() {
   // Total inmediato con el catálogo de respaldo, sin esperar al servidor
   // (que puede tardar varios segundos si estaba "dormido").
-  extrasCatalog = (cfg.EXTRAS_FALLBACK || []).slice();
+  extrasCatalog = (cfg.EXTRAS_FALLBACK || []).filter(e => !GQ || GQ.extraFits(e, vehicleId));
   catalogSource = 'fallback';
   afterCatalogLoaded();
   try {
@@ -772,13 +772,14 @@ function priceText(def) {
 
 function renderAddonLists() {
   const silla = extraByNameIncludes('silla');
+  const deducible = extraByNameIncludes('deducible');
   const cristales = extraByNameIncludes('cristales');
   const neumaticos = extraByNameIncludes('neumátic') || extraByNameIncludes('neumatic');
   const conductor = extraByNameIncludes('conductor adicional');
   const horario = extraByNameIncludes('fuera de horario');
 
   // --- Protecciones (cristales, neumáticos): checkbox + "Ver condiciones" ---
-  const protections = [cristales, neumaticos].filter(Boolean);
+  const protections = [deducible, cristales, neumaticos].filter(Boolean);
   document.getElementById('protectionsCard').style.display = protections.length ? 'block' : 'none';
   document.getElementById('protectionsList').innerHTML = protections.map(def => {
     const checked = !!getExtraSel(def.id);
@@ -950,7 +951,7 @@ function renderSummary() {
 
   document.getElementById('guaranteeNote').innerHTML = c.argentinaGuarantee
     ? `<strong>Security deposit (not part of the price): ${money(c.guarantee)}</strong> for travel to Argentina. It is held on a credit card; it is not a rental payment, it is not charged when you book and it is released once the vehicle is returned and checked.`
-    : `<strong>Security deposit (not part of the price): ${money(c.guarantee)}</strong> on a credit card. It is not a rental payment, it is not charged when you book and it is released once the vehicle is returned and checked.`;
+    : `<strong>Security deposit (not part of the price): ${money(c.guarantee)}</strong> ${c.reducedGuarantee ? 'with the reduced deductible, ' : ''}on a credit card. It is not a rental payment, it is not charged when you book and it is released once the vehicle is returned and checked.`;
 
   const conductorNote = document.getElementById('conductorVatBreakdown');
   if (conductorNote) {

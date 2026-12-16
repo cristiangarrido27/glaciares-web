@@ -46,6 +46,8 @@
   var EXTRA_TEXTS = [
     { key: 'silla', en: { name: 'Child seat', description: 'For children from 2 to 18 kg. Subject to availability.', conditions: 'The seat is delivered and collected together with the vehicle. Subject to actual availability when we confirm your booking.' },
                     pt: { name: 'Cadeirinha infantil', description: 'Para crianças de 2 a 18 kg. Sujeita a disponibilidade.', conditions: 'A cadeirinha é entregue e retirada junto com o veículo. Sujeita à disponibilidade real no momento da confirmação.' } },
+    { key: 'deducible', en: { name: 'Reduced deductible', description: 'Lowers your standard deductible (minor damage and collisions where you are not at fault) to 5 UF, underbody included. For rentals within Chile, the security deposit drops to CLP 290,000.', conditions: 'Rollover, collisions where the renter is at fault, theft and total loss keep the 25 UF + VAT deductible. For trips to Argentina the security deposit is CLP 700,000, even with this protection. Purchased at the start of the rental and charged for every rental day. Not eligible for offers or the early booking discount. The UF is a Chilean inflation-indexed unit of account.' },
+                        pt: { name: 'Franquia reduzida', description: 'Reduz para 5 UF a franquia geral (danos menores e colisão sem culpa sua), incluindo a parte inferior. Em aluguéis dentro do Chile, a caução cai para CLP 290.000.', conditions: 'Capotamento, colisão com culpa do locatário, roubo e perda total mantêm a franquia de 25 UF + IVA. Em viagens à Argentina a caução é de CLP 700.000, mesmo com esta proteção. Contratada no início do aluguel e cobrada por todos os dias. Não tem desconto de promoções nem de reserva antecipada. A UF é uma unidade de conta chilena reajustada pela inflação.' } },
     { key: 'cristales', en: { name: 'Glass protection', description: 'Covers total loss, chips or cracks of the windshield, rear window and mirrors.', conditions: 'Purchased at the start of the rental. Not eligible for the early booking discount.' },
                         pt: { name: 'Proteção de vidros', description: 'Cobre perda total, trincas ou lascas do para-brisa, vidro traseiro e espelhos.', conditions: 'Contratada no início do aluguel. Não tem desconto por reserva antecipada.' } },
     { key: 'neum', en: { name: 'Tire protection', description: 'Covers total loss or blowouts of the tires.', conditions: 'Does not cover punctures, front suspension or shock absorbers. Purchased at the start of the rental. Not eligible for the early booking discount.' },
@@ -120,6 +122,11 @@
   /* Costo de un adicional, con la misma regla del backend (verificada contra
      POST /api/quote el 2026-10-03): por día × días (con tope por unidad si
      tiene cap), o único; si el precio es "+ IVA" se suma el 19 %. */
+  /* ¿El adicional aplica a este vehículo? (sin lista = toda la flota) */
+  function extraFits(def, vehicleId) {
+    var list = def && def.compatibleVehicles;
+    return !Array.isArray(list) || !list.length || list.map(Number).indexOf(Number(vehicleId)) !== -1;
+  }
   function extraLine(def, qty, days) {
     var vatRate = typeof cfg.VAT_RATE === 'number' ? cfg.VAT_RATE : 0.19;
     var type = def.chargeType || def.unit;
@@ -223,9 +230,12 @@
     var air = airport(input.pickUpPlace, input.dropOffPlace);
     var catalog = input.catalog || cfg.EXTRAS_FALLBACK || [];
     var lines = [];
+    var reduced = null; // garantía menor por un adicional contratado (Deducible reducido)
     (input.extras || []).forEach(function (sel) {
       var def = catalog.find(function (c) { return c.id === sel.id; });
-      if (def && sel.qty > 0) lines.push(extraLine(def, sel.qty, days));
+      if (!def || !(sel.qty > 0) || !extraFits(def, v.id)) return;
+      lines.push(extraLine(def, sel.qty, days));
+      if (def.guarantee > 0) reduced = reduced === null ? def.guarantee : Math.min(reduced, def.guarantee);
     });
     if (input.argentina === 'si') {
       var arg = catalog.find(function (c) { return c.isArgentinaPermit; });
@@ -251,13 +261,15 @@
     }
     var deposit = Math.min(dayRate(v, input.pickUpDate), total); // abono = 1 día de arriendo (tarifa del día de retiro)
     var guarantee = input.argentina === 'si' ? (cfg.ARGENTINA_GUARANTEE || 700000) : (v.deposit || cfg.MIN_DEPOSIT || 590000);
+    var useReduced = input.argentina !== 'si' && reduced !== null && reduced < guarantee;
+    if (useReduced) guarantee = reduced;
 
     return {
       days: days, pricePerDay: season.avg, season: season, base: base, airport: air, extras: lines,
       extrasTotal: extrasTotal, normal: normal, promo4x3: p4, early: early,
       applied: applied, total: total, prepay: prepay,
       deposit: deposit, balance: total - deposit, guarantee: guarantee,
-      argentinaGuarantee: input.argentina === 'si',
+      argentinaGuarantee: input.argentina === 'si', reducedGuarantee: useReduced,
     };
   }
 
@@ -444,7 +456,7 @@
     return c.applied ? c.applied.label + ': −' + money(c.applied.savings) : tr('Ninguna', 'None', 'Nenhuma');
   }
   function guaranteeText(c) {
-    return money(c.guarantee) + tr(' con tarjeta de crédito', ' on a credit card', ' no cartão de crédito') + (c.argentinaGuarantee ? tr(' (viaje a Argentina)', ' (trip to Argentina)', ' (viagem à Argentina)') : '') +
+    return money(c.guarantee) + tr(' con tarjeta de crédito', ' on a credit card', ' no cartão de crédito') + (c.argentinaGuarantee ? tr(' (viaje a Argentina)', ' (trip to Argentina)', ' (viagem à Argentina)') : '') + (c.reducedGuarantee ? tr(' (con deducible reducido)', ' (with reduced deductible)', ' (com franquia reduzida)') : '') +
       tr('. No es un pago del arriendo, no se cobra al reservar y se libera al recibir el vehículo conforme.',
          '. It is not a rental payment, it is not charged when you book and it is released once the vehicle is returned and checked.',
          '. Não é um pagamento do aluguel, não é cobrada ao reservar e é liberada quando o veículo é devolvido e vistoriado.');
@@ -517,7 +529,7 @@
 
   window.GlaciaresCotizacion = {
     money: money, localISO: localISO, addDaysISO: addDaysISO, rentalDays: rentalDays,
-    daysAhead: daysAhead, airport: airport, extraLine: extraLine, compute: compute,
+    daysAhead: daysAhead, airport: airport, extraLine: extraLine, extraFits: extraFits, compute: compute,
     promo4x3Info: promo4x3Info, promoDaysInfo: promoDaysInfo, promoName: promoName, promoCfg: promoCfg,
     isHighSeason: isHighSeason, seasonText: seasonText, dayRate: dayRate,
     rentalBreakdown: rentalBreakdown, rentalRows: rentalRows, rateText: rateText,

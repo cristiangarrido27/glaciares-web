@@ -727,7 +727,7 @@ function wireArgentinaToggle() {
 async function loadExtrasAndQuote() {
   // Total inmediato con el catálogo de respaldo, sin esperar al servidor
   // (que puede tardar varios segundos si estaba "dormido").
-  extrasCatalog = (cfg.EXTRAS_FALLBACK || []).slice();
+  extrasCatalog = (cfg.EXTRAS_FALLBACK || []).filter(e => !GQ || GQ.extraFits(e, vehicleId));
   catalogSource = 'fallback';
   afterCatalogLoaded();
   try {
@@ -772,13 +772,14 @@ function priceText(def) {
 
 function renderAddonLists() {
   const silla = extraByNameIncludes('silla');
+  const deducible = extraByNameIncludes('deducible');
   const cristales = extraByNameIncludes('cristales');
   const neumaticos = extraByNameIncludes('neumátic') || extraByNameIncludes('neumatic');
   const conductor = extraByNameIncludes('conductor adicional');
   const horario = extraByNameIncludes('fuera de horario');
 
   // --- Protecciones (cristales, neumáticos): checkbox + "Ver condiciones" ---
-  const protections = [cristales, neumaticos].filter(Boolean);
+  const protections = [deducible, cristales, neumaticos].filter(Boolean);
   document.getElementById('protectionsCard').style.display = protections.length ? 'block' : 'none';
   document.getElementById('protectionsList').innerHTML = protections.map(def => {
     const checked = !!getExtraSel(def.id);
@@ -950,7 +951,7 @@ function renderSummary() {
 
   document.getElementById('guaranteeNote').innerHTML = c.argentinaGuarantee
     ? `<strong>Caução (à parte do preço): ${money(c.guarantee)}</strong> para viajar à Argentina. É feita no cartão de crédito; não é um pagamento do aluguel, não é cobrada ao reservar e é liberada quando o veículo é devolvido e vistoriado.`
-    : `<strong>Caução (à parte do preço): ${money(c.guarantee)}</strong> no cartão de crédito. Não é um pagamento do aluguel, não é cobrada ao reservar e é liberada quando o veículo é devolvido e vistoriado.`;
+    : `<strong>Caução (à parte do preço): ${money(c.guarantee)}</strong> ${c.reducedGuarantee ? 'com franquia reduzida, ' : ''}no cartão de crédito. Não é um pagamento do aluguel, não é cobrada ao reservar e é liberada quando o veículo é devolvido e vistoriado.`;
 
   const conductorNote = document.getElementById('conductorVatBreakdown');
   if (conductorNote) {
