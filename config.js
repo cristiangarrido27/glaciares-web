@@ -74,7 +74,7 @@ window.GLACIARES_CONFIG = {
   RENTAL_POLICIES: {
     minimumAge: 21,                 // Confirmado por el dueño (2026-10-03): 21 a 75 años
     maximumAge: 75,
-    cancellationHours: 72,          // Confirmado por el dueño (2026-10-03)
+    cancellationHours: 168,         // 7 días. Confirmado por el dueño (2026-12-16)
     airportFeeLeg: 20000,           // un tramo (solo retiro o solo devolución)
     airportFeeRoundtrip: 40000,     // retiro y devolución en aeropuerto (2 × $20.000, confirmado 2026-12-15)
     argentinaPermitFee: 120000,
