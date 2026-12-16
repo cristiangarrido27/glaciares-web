@@ -6,7 +6,7 @@ Este archivo es de uso interno. Ningún texto de aquí fue publicado en la web p
 
 Instrucción del dueño:
 - **Temporada baja** hasta el 15 de diciembre (y desde el 21 de marzo): se mantienen las tarifas actuales.
-- **Temporada alta** del 16 de diciembre al 20 de marzo: Swift $39.000 · Dzire $45.000 · Sorento $49.000 · Tucson $57.000 · Captiva $55.000 · Peugeot 3008 $59.000.
+- **Temporada alta** del 16 de diciembre al 20 de marzo: Swift $39.000 · Dzire $45.000 · Sorento $49.000 · Tucson $59.000 · Captiva $55.000 · Peugeot 3008 $65.000.
 - Se elimina la promo 4×3 (terminó el 31/10). Nueva **promo 6×5**: un solo día gratis por arriendo de 6 días o más, en baja y alta, no acumulable con pago anticipado.
 - **Pago anticipado** baja de 15 % a **10 %** (mismas condiciones: 5 días de anticipación, arriendos desde 3 días, pago total con Webpay).
 - El cotizador calcula cada día con la tarifa de su temporada y lo indica en /buscar, en /reserva/adicionales, en el mensaje de WhatsApp y en el correo.
