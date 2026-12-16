@@ -351,7 +351,7 @@
             <label for="u-dropoffOther">Indique el lugar de devolución</label>
             <input type="text" id="u-dropoffOther">
           </div>
-          <p class="airport-note-panel" id="u-airportNote">Servicio en aeropuerto: $20.000 por un tramo. Retiro y devolución en aeropuerto: $30.000 en total.</p>
+          <p class="airport-note-panel" id="u-airportNote">Servicio en aeropuerto: $20.000 por un tramo. Retiro y devolución en aeropuerto: $40.000 en total.</p>
           <div class="two-col">
             <div class="sfield" id="f-fromDate"><label for="u-fromDate">Retiro</label><input type="date" id="u-fromDate"></div>
             <div class="sfield" id="f-fromTime"><label for="u-fromTime">Hora</label><input type="time" id="u-fromTime"></div>
@@ -476,7 +476,7 @@ menuBtn.addEventListener('click', () => {
 });
 mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
 
-const cfg = window.GLACIARES_CONFIG || { AIRPORT_FEE_LEG: 20000, AIRPORT_FEE_ROUNDTRIP: 30000, ARGENTINA_PERMIT_FEE: 120000, MIN_DEPOSIT: 500000 };
+const cfg = window.GLACIARES_CONFIG || { AIRPORT_FEE_LEG: 20000, AIRPORT_FEE_ROUNDTRIP: 40000, ARGENTINA_PERMIT_FEE: 120000, MIN_DEPOSIT: 590000 };
 const WA_NUMBER = (cfg.WHATSAPP_NUMBER) || '56983335924';
 
 // Escapa cualquier texto que venga del servidor (código de reserva, nombre de
@@ -666,9 +666,9 @@ function updatePanelVisibility() {
   const effectiveDropoff = same ? uPickup.value : uDropoff.value;
   const dropoffIsAirport = effectiveDropoff === 'punta_arenas_airport';
   const leg = cfg.AIRPORT_FEE_LEG || 20000;
-  const roundtrip = cfg.AIRPORT_FEE_ROUNDTRIP || 30000;
+  const roundtrip = cfg.AIRPORT_FEE_ROUNDTRIP || 40000;
   if (pickupIsAirport && dropoffIsAirport) {
-    uAirportNote.textContent = `Servicio en aeropuerto: retiro y devolución en aeropuerto, valor total $${roundtrip.toLocaleString('es-CL')} (no se suman dos tramos).`;
+    uAirportNote.textContent = `Servicio en aeropuerto: retiro y devolución en aeropuerto, valor total $${roundtrip.toLocaleString('es-CL')} ($20.000 por cada tramo).`;
   } else {
     uAirportNote.textContent = `Servicio en aeropuerto: $${leg.toLocaleString('es-CL')} por un tramo. Un tramo corresponde solamente al retiro o solamente a la devolución del vehículo en el aeropuerto. Si solicitas retiro y devolución en aeropuerto, el valor total es $${roundtrip.toLocaleString('es-CL')}.`;
   }
@@ -744,17 +744,17 @@ document.getElementById('updateForm').addEventListener('submit', (e) => {
    ===================================================================== */
 const IMG_BASE = 'https://glaciaresrentacar.cl/flota/';
 const FLEET = [
-  { id: 1, name: 'Suzuki Swift', price: 35000, priceHigh: 39000, cat: 'citycar', catLabel: 'Citycar', img: IMG_BASE + 'suzuki-swift.webp', deposit: 500000 },
-  { id: 2, name: 'Suzuki Dzire', price: 38000, priceHigh: 45000, cat: 'citycar', catLabel: 'Citycar', img: IMG_BASE + 'suzuki-dzire.webp', deposit: 500000 },
-  { id: 10, name: 'Hyundai Tucson ix35', price: 41000, priceHigh: 47000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-tucson-ix35.webp', deposit: 500000 },
-  { id: 3, name: 'Chevrolet Captiva', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'chevrolet-captiva.webp', deposit: 500000 },
-  { id: 12, name: 'Haval H6 Sport 1.5 Automático', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'haval-h6.webp', deposit: 500000 },
-  { id: 6, name: 'Kia Sorento', price: 43000, priceHigh: 49000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'kia-sorento.webp', deposit: 500000 },
-  { id: 7, name: 'Hyundai Tucson', price: 49000, priceHigh: 59000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-tucson.webp', deposit: 500000 },
-  { id: 11, name: 'JAC JS4 Luxury 1.5', price: 52000, priceHigh: 58000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'jac-js4.webp', deposit: 500000 },
-  { id: 8, name: 'Peugeot 3008', price: 54000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'peugeot-3008.webp', deposit: 500000 },
-  { id: 13, name: 'Hyundai Santa Fe Automático', price: 58000, priceHigh: 64000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-santa-fe.webp', deposit: 500000 },
-  { id: 9, name: 'Chevrolet Orlando', price: 59000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV 7 pasajeros', img: IMG_BASE + 'chevrolet-orlando.webp', deposit: 500000 },
+  { id: 1, name: 'Suzuki Swift', price: 35000, priceHigh: 39000, cat: 'citycar', catLabel: 'Citycar', img: IMG_BASE + 'suzuki-swift.webp', deposit: 590000 },
+  { id: 2, name: 'Suzuki Dzire', price: 38000, priceHigh: 45000, cat: 'citycar', catLabel: 'Citycar', img: IMG_BASE + 'suzuki-dzire.webp', deposit: 590000 },
+  { id: 10, name: 'Hyundai Tucson ix35', price: 41000, priceHigh: 47000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-tucson-ix35.webp', deposit: 590000 },
+  { id: 3, name: 'Chevrolet Captiva', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'chevrolet-captiva.webp', deposit: 590000 },
+  { id: 12, name: 'Haval H6 Sport 1.5 Automático', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'haval-h6.webp', deposit: 590000 },
+  { id: 6, name: 'Kia Sorento', price: 43000, priceHigh: 49000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'kia-sorento.webp', deposit: 590000 },
+  { id: 7, name: 'Hyundai Tucson', price: 49000, priceHigh: 59000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-tucson.webp', deposit: 590000 },
+  { id: 11, name: 'JAC JS4 Luxury 1.5', price: 52000, priceHigh: 58000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'jac-js4.webp', deposit: 590000 },
+  { id: 8, name: 'Peugeot 3008', price: 54000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'peugeot-3008.webp', deposit: 590000 },
+  { id: 13, name: 'Hyundai Santa Fe Automático', price: 58000, priceHigh: 64000, cat: 'suv', catLabel: 'SUV', img: IMG_BASE + 'hyundai-santa-fe.webp', deposit: 590000 },
+  { id: 9, name: 'Chevrolet Orlando', price: 59000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV 7 pasajeros', img: IMG_BASE + 'chevrolet-orlando.webp', deposit: 590000 },
 ];
 
 const API_BASE = 'https://glaciares-reservas-backend.onrender.com';
@@ -831,15 +831,15 @@ async function loadResults() {
 
 // Servicio de aeropuerto: se cobra POR TRAMO, nunca dos veces el mismo tramo.
 // Un solo tramo (retiro O devolución en aeropuerto) = AIRPORT_FEE_LEG.
-// Retiro Y devolución en aeropuerto = AIRPORT_FEE_ROUNDTRIP (nunca la suma de
-// los dos tramos, nunca $40.000). Este cálculo es solo para MOSTRAR el monto
+// Retiro Y devolución en aeropuerto = AIRPORT_FEE_ROUNDTRIP (la suma de
+// los dos tramos). Este cálculo es solo para MOSTRAR el monto
 // al cliente antes de escribir: el monto que realmente se cobra siempre lo
 // recalcula el backend a partir de los lugares guardados en la reserva.
 function airportServiceInfo() {
   const pickupIsAirport = normalizePlaceId(state.pickUpPlace) === 'punta_arenas_airport';
   const dropoffIsAirport = normalizePlaceId(state.dropOffPlace) === 'punta_arenas_airport';
   const leg = cfg.AIRPORT_FEE_LEG || 20000;
-  const roundtrip = cfg.AIRPORT_FEE_ROUNDTRIP || 30000;
+  const roundtrip = cfg.AIRPORT_FEE_ROUNDTRIP || 40000;
   if (pickupIsAirport && dropoffIsAirport) return { type: 'airport_roundtrip', amount: roundtrip, label: 'retiro y devolución' };
   if (pickupIsAirport) return { type: 'airport_pickup_only', amount: leg, label: 'retiro' };
   if (dropoffIsAirport) return { type: 'airport_dropoff_only', amount: leg, label: 'devolución' };

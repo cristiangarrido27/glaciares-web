@@ -551,7 +551,7 @@
         <input type="text" id="promoCode" placeholder="Opcional" autocomplete="off">
       </div>
 
-      <p class="airport-note" id="airportNote">Serviço no aeroporto: CLP 20.000 por trecho (só retirada ou só devolução no aeroporto). Se você pedir retirada e devolução no aeroporto, o valor total é CLP 30.000.</p>
+      <p class="airport-note" id="airportNote">Serviço no aeroporto: CLP 20.000 por trecho (só retirada ou só devolução no aeroporto). Se você pedir retirada e devolução no aeroporto, o valor total é CLP 40.000.</p>
       <p class="airport-note" id="argentinaNote">Permissão para viagem à Argentina com custo adicional de CLP 120.000, sujeita a autorização e antecedência.</p>
     </div>
     <div class="booking-bar-actions">
@@ -892,7 +892,7 @@
     </details>
     <details class="faq-item">
       <summary>Preciso deixar uma caução?<span class="faq-toggle">+</span></summary>
-      <p>Sim, no cartão de crédito: CLP 500.000 dentro do Chile e CLP 750.000 se você viajar para a Argentina. A caução é liberada depois que o veículo é devolvido e vistoriado.</p>
+      <p>Sim, no cartão de crédito: CLP 590.000 dentro do Chile e CLP 700.000 se você viajar para a Argentina. A caução é liberada depois que o veículo é devolvido e vistoriado.</p>
     </details>
     <details class="faq-item">
       <summary>Como pago minha reserva?<span class="faq-toggle">+</span></summary>
@@ -900,7 +900,7 @@
     </details>
     <details class="faq-item">
       <summary>Posso retirar ou devolver o veículo no aeroporto?<span class="faq-toggle">+</span></summary>
-      <p>Sim. O serviço no aeroporto custa CLP 20.000 por trecho (só retirada ou só devolução). Se precisar de retirada e devolução no aeroporto, o valor total é CLP 30.000, e não a soma dos dois trechos. Selecione o aeroporto como local de retirada ou devolução no orçamento.</p>
+      <p>Sim. O serviço no aeroporto custa CLP 20.000 por trecho (só retirada ou só devolução). Se precisar de retirada e devolução no aeroporto, o valor total é CLP 40.000 (CLP 20.000 por trecho). Selecione o aeroporto como local de retirada ou devolução no orçamento.</p>
     </details>
     <details class="faq-item">
       <summary>Quanto preciso pagar para reservar e como cancelo?<span class="faq-toggle">+</span></summary>
@@ -1259,7 +1259,7 @@ const services = [
   { name: 'Cadeirinha infantil (de 2 a 18 kg)', price: 'CLP 5.000 / dia', note: 'Valor máximo de CLP 50.000 por cadeirinha. Sujeita a disponibilidade.', img: SERV_BASE + 'silla-infantil.webp' },
   { name: 'Proteção de vidros', price: 'CLP 5.000 / dia', note: 'Cobre perda total, trincas ou lascas.', img: SERV_BASE + 'proteccion-cristales.webp' },
   { name: 'Proteção de pneus', price: 'CLP 5.000 / dia', note: 'Cobre perda total ou estouro.', img: SERV_BASE + 'proteccion-neumaticos.webp' },
-  { name: 'Retirada ou devolução no aeroporto', price: 'CLP 20.000 por trecho', note: 'Retirada e devolução no aeroporto: CLP 30.000 no total (não se somam dois trechos).', img: SERV_BASE + 'aeropuerto.webp' },
+  { name: 'Retirada ou devolução no aeroporto', price: 'CLP 20.000 por trecho', note: 'Retirada e devolução no aeroporto: CLP 40.000 no total (CLP 20.000 por trecho).', img: SERV_BASE + 'aeropuerto.webp' },
   { name: 'Permissão para viagem à Argentina', price: 'CLP 120.000', note: 'Valor único por reserva.', img: SERV_BASE + 'permiso-argentina.webp' },
   { name: 'Motorista adicional', price: 'CLP 5.000 + IVA / dia', note: 'Deve cumprir os mesmos requisitos do motorista titular.', img: SERV_BASE + 'conductor-adicional.webp' },
 ];
@@ -1348,11 +1348,11 @@ function updateAirportNote(){
   const pickupIsAirport = pickupPlaceEl.value === 'aeropuerto';
   const effectiveDropoff = sameLugarEl.checked ? pickupPlaceEl.value : dropoffPlaceEl.value;
   const dropoffIsAirport = effectiveDropoff === 'aeropuerto';
-  const cfg = window.GLACIARES_CONFIG || { AIRPORT_FEE_LEG: 20000, AIRPORT_FEE_ROUNDTRIP: 30000 };
+  const cfg = window.GLACIARES_CONFIG || { AIRPORT_FEE_LEG: 20000, AIRPORT_FEE_ROUNDTRIP: 40000 };
   if (pickupIsAirport && dropoffIsAirport) {
-    airportNote.textContent = `Serviço no aeroporto: retirada e devolução no aeroporto, valor total CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 30000).toLocaleString('pt-BR')} (não se somam dois trechos).`;
+    airportNote.textContent = `Serviço no aeroporto: retirada e devolução no aeroporto, valor total CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 40000).toLocaleString('pt-BR')} (CLP 20.000 por trecho).`;
   } else {
-    airportNote.textContent = `Serviço no aeroporto: CLP ${(cfg.AIRPORT_FEE_LEG || 20000).toLocaleString('pt-BR')} por trecho (só retirada ou só devolução no aeroporto). Se você pedir retirada e devolução no aeroporto, o valor total é CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 30000).toLocaleString('pt-BR')}.`;
+    airportNote.textContent = `Serviço no aeroporto: CLP ${(cfg.AIRPORT_FEE_LEG || 20000).toLocaleString('pt-BR')} por trecho (só retirada ou só devolução no aeroporto). Se você pedir retirada e devolução no aeroporto, o valor total é CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 40000).toLocaleString('pt-BR')}.`;
   }
   airportNote.classList.toggle('show', pickupIsAirport || dropoffIsAirport);
 }

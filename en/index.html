@@ -551,7 +551,7 @@
         <input type="text" id="promoCode" placeholder="Optional" autocomplete="off">
       </div>
 
-      <p class="airport-note" id="airportNote">Airport service: CLP 20,000 for one leg (pick-up only or drop-off only at the airport). If you need both pick-up and drop-off at the airport, the total is CLP 30,000.</p>
+      <p class="airport-note" id="airportNote">Airport service: CLP 20,000 for one leg (pick-up only or drop-off only at the airport). If you need both pick-up and drop-off at the airport, the total is CLP 40,000.</p>
       <p class="airport-note" id="argentinaNote">Argentina travel permit for an extra CLP 120,000, subject to approval and advance notice.</p>
     </div>
     <div class="booking-bar-actions">
@@ -892,7 +892,7 @@
     </details>
     <details class="faq-item">
       <summary>Do I need to leave a security deposit?<span class="faq-toggle">+</span></summary>
-      <p>Yes, on a credit card: CLP 500,000 within Chile and CLP 750,000 if you travel to Argentina. It is released once the car has been returned and checked.</p>
+      <p>Yes, on a credit card: CLP 590,000 within Chile and CLP 700,000 if you travel to Argentina. It is released once the car has been returned and checked.</p>
     </details>
     <details class="faq-item">
       <summary>How do I pay for my booking?<span class="faq-toggle">+</span></summary>
@@ -900,7 +900,7 @@
     </details>
     <details class="faq-item">
       <summary>Can I pick up or return the car at the airport?<span class="faq-toggle">+</span></summary>
-      <p>Yes. Airport service costs CLP 20,000 for one leg (pick-up only or drop-off only). If you need both pick-up and drop-off at the airport, the total is CLP 30,000, not the sum of two legs. Just select the airport as your pick-up or drop-off location in the quote tool.</p>
+      <p>Yes. Airport service costs CLP 20,000 for one leg (pick-up only or drop-off only). If you need both pick-up and drop-off at the airport, the total is CLP 40,000 (CLP 20,000 for each leg). Just select the airport as your pick-up or drop-off location in the quote tool.</p>
     </details>
     <details class="faq-item">
       <summary>How much is the booking deposit, and how do I cancel?<span class="faq-toggle">+</span></summary>
@@ -1259,7 +1259,7 @@ const services = [
   { name: 'Child seat (2 to 18 kg)', price: 'CLP 5,000 / day', note: 'Maximum charge CLP 50,000 per seat. Subject to availability.', img: SERV_BASE + 'silla-infantil.webp' },
   { name: 'Glass protection', price: 'CLP 5,000 / day', note: 'Covers total loss, chips or cracks.', img: SERV_BASE + 'proteccion-cristales.webp' },
   { name: 'Tire protection', price: 'CLP 5,000 / day', note: 'Covers total loss or blowouts.', img: SERV_BASE + 'proteccion-neumaticos.webp' },
-  { name: 'Airport pick-up or drop-off', price: 'CLP 20,000 per leg', note: 'Pick-up and drop-off at the airport: CLP 30,000 in total (not charged per leg).', img: SERV_BASE + 'aeropuerto.webp' },
+  { name: 'Airport pick-up or drop-off', price: 'CLP 20,000 per leg', note: 'Pick-up and drop-off at the airport: CLP 40,000 in total (CLP 20,000 for each leg).', img: SERV_BASE + 'aeropuerto.webp' },
   { name: 'Argentina travel permit', price: 'CLP 120,000', note: 'One-time fee per booking.', img: SERV_BASE + 'permiso-argentina.webp' },
   { name: 'Additional driver', price: 'CLP 5,000 + VAT / day', note: 'Must meet the same requirements as the main driver.', img: SERV_BASE + 'conductor-adicional.webp' },
 ];
@@ -1348,11 +1348,11 @@ function updateAirportNote(){
   const pickupIsAirport = pickupPlaceEl.value === 'aeropuerto';
   const effectiveDropoff = sameLugarEl.checked ? pickupPlaceEl.value : dropoffPlaceEl.value;
   const dropoffIsAirport = effectiveDropoff === 'aeropuerto';
-  const cfg = window.GLACIARES_CONFIG || { AIRPORT_FEE_LEG: 20000, AIRPORT_FEE_ROUNDTRIP: 30000 };
+  const cfg = window.GLACIARES_CONFIG || { AIRPORT_FEE_LEG: 20000, AIRPORT_FEE_ROUNDTRIP: 40000 };
   if (pickupIsAirport && dropoffIsAirport) {
-    airportNote.textContent = `Airport service: pick-up and drop-off at the airport, total CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 30000).toLocaleString('en-US')} (not charged per leg).`;
+    airportNote.textContent = `Airport service: pick-up and drop-off at the airport, total CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 40000).toLocaleString('en-US')} (CLP 20,000 for each leg).`;
   } else {
-    airportNote.textContent = `Airport service: CLP ${(cfg.AIRPORT_FEE_LEG || 20000).toLocaleString('en-US')} for one leg (pick-up only or drop-off only at the airport). If you need both pick-up and drop-off at the airport, the total is CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 30000).toLocaleString('en-US')}.`;
+    airportNote.textContent = `Airport service: CLP ${(cfg.AIRPORT_FEE_LEG || 20000).toLocaleString('en-US')} for one leg (pick-up only or drop-off only at the airport). If you need both pick-up and drop-off at the airport, the total is CLP ${(cfg.AIRPORT_FEE_ROUNDTRIP || 40000).toLocaleString('en-US')}.`;
   }
   airportNote.classList.toggle('show', pickupIsAirport || dropoffIsAirport);
 }

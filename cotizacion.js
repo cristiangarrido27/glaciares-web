@@ -110,7 +110,7 @@
     var p = normPlace(pickUpPlace) === 'punta_arenas_airport';
     var d = normPlace(dropOffPlace) === 'punta_arenas_airport';
     var leg = cfg.AIRPORT_FEE_LEG || 20000;
-    var rt = cfg.AIRPORT_FEE_ROUNDTRIP || 30000;
+    var rt = cfg.AIRPORT_FEE_ROUNDTRIP || 40000;
     if (p && d) return { type: 'airport_roundtrip', amount: rt, label: tr('Servicio en aeropuerto (retiro y devolución)', 'Airport service (pick-up and drop-off)', 'Serviço no aeroporto (retirada e devolução)') };
     if (p) return { type: 'airport_pickup_only', amount: leg, label: tr('Servicio en aeropuerto (retiro)', 'Airport service (pick-up)', 'Serviço no aeroporto (retirada)') };
     if (d) return { type: 'airport_dropoff_only', amount: leg, label: tr('Servicio en aeropuerto (devolución)', 'Airport service (drop-off)', 'Serviço no aeroporto (devolução)') };
@@ -250,7 +250,7 @@
         extraSavings: early.savings - (applied ? applied.savings : 0) };
     }
     var deposit = Math.min(dayRate(v, input.pickUpDate), total); // abono = 1 día de arriendo (tarifa del día de retiro)
-    var guarantee = input.argentina === 'si' ? (cfg.ARGENTINA_GUARANTEE || 750000) : (v.deposit || cfg.MIN_DEPOSIT || 500000);
+    var guarantee = input.argentina === 'si' ? (cfg.ARGENTINA_GUARANTEE || 700000) : (v.deposit || cfg.MIN_DEPOSIT || 590000);
 
     return {
       days: days, pricePerDay: season.avg, season: season, base: base, airport: air, extras: lines,

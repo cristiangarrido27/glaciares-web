@@ -5,10 +5,10 @@
    (portada, /buscar). No se inventan cifras: estos valores vienen del
    brief comercial ya confirmado por el dueño del negocio.
 
-   SERVICIO DE AEROPUERTO (regla definitiva, confirmada 2026-08-30): se cobra
+   SERVICIO DE AEROPUERTO (regla definitiva, actualizada 2026-12-15): se cobra
    POR TRAMO. Un solo tramo (solo retiro O solo devolución en aeropuerto) vale
    AIRPORT_FEE_LEG. Si el vehículo se retira Y se devuelve en el aeropuerto,
-   corresponde el valor combinado AIRPORT_FEE_ROUNDTRIP — nunca la suma de dos
+   corresponde AIRPORT_FEE_ROUNDTRIP = dos tramos (dueño, 2026-12-15): suma de dos
    tramos ($40.000). El monto mostrado acá es solo informativo para el
    cliente: el monto que realmente se cobra siempre lo calcula el backend.
    ===================================================================== */
@@ -18,10 +18,10 @@ window.GLACIARES_CONFIG = {
   AGENCY_ADDRESS: 'Av. Francisco Javier Reyna 0473, Punta Arenas',
 
   AIRPORT_FEE_LEG: 20000,        // un tramo: solo retiro O solo devolución en aeropuerto
-  AIRPORT_FEE_ROUNDTRIP: 30000,  // retiro Y devolución en aeropuerto (nunca $40.000)
+  AIRPORT_FEE_ROUNDTRIP: 40000,  // retiro Y devolución en aeropuerto (2 × $20.000, confirmado 2026-12-15)
   ARGENTINA_PERMIT_FEE: 120000, // Permiso para viaje a Argentina
-  MIN_DEPOSIT: 500000,       // Garantía con tarjeta, todos los vehículos (confirmado 2026-10-03)
-  ARGENTINA_GUARANTEE: 750000, // Garantía para viajes a Argentina (confirmado 2026-09-17)
+  MIN_DEPOSIT: 590000,       // Garantía con tarjeta, todos los vehículos (confirmado 2026-12-15)
+  ARGENTINA_GUARANTEE: 700000, // Garantía para viajes a Argentina (confirmado 2026-12-15)
 
   PICKUP_PLACES: [
     { id: 'agencia', label: 'Agencia en Punta Arenas (ciudad)', extraFee: 0 },
@@ -76,12 +76,12 @@ window.GLACIARES_CONFIG = {
     maximumAge: 75,
     cancellationHours: 72,          // Confirmado por el dueño (2026-10-03)
     airportFeeLeg: 20000,           // un tramo (solo retiro o solo devolución)
-    airportFeeRoundtrip: 30000,     // retiro y devolución en aeropuerto (nunca $40.000)
+    airportFeeRoundtrip: 40000,     // retiro y devolución en aeropuerto (2 × $20.000, confirmado 2026-12-15)
     argentinaPermitFee: 120000,
     additionalDriverDailyFee: 5000,
     additionalDriverIncludesVAT: false, // Se cobra "+ IVA" aparte
-    chileGuaranteeMinimum: 500000,
-    argentinaGuarantee: 750000,     // Confirmado por el dueño (2026-09-17)
+    chileGuaranteeMinimum: 590000,
+    argentinaGuarantee: 700000,     // Confirmado por el dueño (2026-12-15)
   },
 
   /* ---------------------------------------------------------------------
@@ -169,17 +169,17 @@ window.GLACIARES_CONFIG = {
      Mantener igual a la lista de index.html y buscar.html. */
   FLEET: [
     // price = temporada baja · priceHigh = temporada alta (16 dic – 20 mar)
-    { id: 1, name: 'Suzuki Swift', price: 35000, priceHigh: 39000, cat: 'citycar', catLabel: 'Citycar', img: 'suzuki-swift.webp', deposit: 500000 },
-    { id: 2, name: 'Suzuki Dzire', price: 38000, priceHigh: 45000, cat: 'citycar', catLabel: 'Citycar', img: 'suzuki-dzire.webp', deposit: 500000 },
-    { id: 10, name: 'Hyundai Tucson ix35', price: 41000, priceHigh: 47000, cat: 'suv', catLabel: 'SUV', img: 'hyundai-tucson-ix35.webp', deposit: 500000 },
-    { id: 3, name: 'Chevrolet Captiva', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: 'chevrolet-captiva.webp', deposit: 500000 },
-    { id: 12, name: 'Haval H6 Sport 1.5 Automático', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: 'haval-h6.webp', deposit: 500000 },
-    { id: 6, name: 'Kia Sorento', price: 43000, priceHigh: 49000, cat: 'suv', catLabel: 'SUV', img: 'kia-sorento.webp', deposit: 500000 },
-    { id: 7, name: 'Hyundai Tucson', price: 49000, priceHigh: 59000, cat: 'suv', catLabel: 'SUV', img: 'hyundai-tucson.webp', deposit: 500000 },
-    { id: 11, name: 'JAC JS4 Luxury 1.5', price: 52000, priceHigh: 58000, cat: 'suv', catLabel: 'SUV', img: 'jac-js4.webp', deposit: 500000 },
-    { id: 8, name: 'Peugeot 3008', price: 54000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV', img: 'peugeot-3008.webp', deposit: 500000 },
-    { id: 13, name: 'Hyundai Santa Fe Automático', price: 58000, priceHigh: 64000, cat: 'suv', catLabel: 'SUV', img: 'hyundai-santa-fe.webp', deposit: 500000 },
-    { id: 9, name: 'Chevrolet Orlando', price: 59000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV 7 pasajeros', img: 'chevrolet-orlando.webp', deposit: 500000 },
+    { id: 1, name: 'Suzuki Swift', price: 35000, priceHigh: 39000, cat: 'citycar', catLabel: 'Citycar', img: 'suzuki-swift.webp', deposit: 590000 },
+    { id: 2, name: 'Suzuki Dzire', price: 38000, priceHigh: 45000, cat: 'citycar', catLabel: 'Citycar', img: 'suzuki-dzire.webp', deposit: 590000 },
+    { id: 10, name: 'Hyundai Tucson ix35', price: 41000, priceHigh: 47000, cat: 'suv', catLabel: 'SUV', img: 'hyundai-tucson-ix35.webp', deposit: 590000 },
+    { id: 3, name: 'Chevrolet Captiva', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: 'chevrolet-captiva.webp', deposit: 590000 },
+    { id: 12, name: 'Haval H6 Sport 1.5 Automático', price: 48000, priceHigh: 55000, cat: 'suv', catLabel: 'SUV', img: 'haval-h6.webp', deposit: 590000 },
+    { id: 6, name: 'Kia Sorento', price: 43000, priceHigh: 49000, cat: 'suv', catLabel: 'SUV', img: 'kia-sorento.webp', deposit: 590000 },
+    { id: 7, name: 'Hyundai Tucson', price: 49000, priceHigh: 59000, cat: 'suv', catLabel: 'SUV', img: 'hyundai-tucson.webp', deposit: 590000 },
+    { id: 11, name: 'JAC JS4 Luxury 1.5', price: 52000, priceHigh: 58000, cat: 'suv', catLabel: 'SUV', img: 'jac-js4.webp', deposit: 590000 },
+    { id: 8, name: 'Peugeot 3008', price: 54000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV', img: 'peugeot-3008.webp', deposit: 590000 },
+    { id: 13, name: 'Hyundai Santa Fe Automático', price: 58000, priceHigh: 64000, cat: 'suv', catLabel: 'SUV', img: 'hyundai-santa-fe.webp', deposit: 590000 },
+    { id: 9, name: 'Chevrolet Orlando', price: 59000, priceHigh: 65000, cat: 'suv', catLabel: 'SUV 7 pasajeros', img: 'chevrolet-orlando.webp', deposit: 590000 },
   ],
   VAT_RATE: 0.19,
   RETURN_TOLERANCE_MINUTES: 60, // condiciones.html: tolerancia de devolución de 1 hora
